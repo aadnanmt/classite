@@ -12,7 +12,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
 <meta name="generator" content={Astro.generator} />
 <meta name="description" content={description} />
 
-<title>FOUR FO | {title}</title>
+<title>{SITE_NAME} | {title}</title>
 <link rel="canonical" href={canonicalURL} />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
