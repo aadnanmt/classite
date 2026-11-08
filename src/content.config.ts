@@ -33,4 +33,14 @@ const gallery = defineCollection({
   }),
 })
 
-export const collections = { about, schedule, gallery }
+const members = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: 'src/content/members' }),
+  schema: z.object({
+    quote: z.string(),
+    name: z.string(),
+    role: z.string(),
+    image: z.string().optional(),
+  }),
+})
+
+export const collections = { about, schedule, gallery, members }
