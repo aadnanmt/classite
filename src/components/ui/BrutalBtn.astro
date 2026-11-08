@@ -8,12 +8,13 @@ interface Props {
 }
 
 const { href, variant = 'primary', target } = Astro.props
+
+const variantMap = {
+  primary: 'brutal-btn-primary',
+  ghost: 'brutal-btn-ghost',
+} as const
 ---
 
-<a
-  href={href}
-  target={target}
-  class:list={['brutal-btn', variant === 'primary' ? 'brutal-btn-primary' : 'brutal-btn-ghost']}
->
+<a href={href} target={target} class:list={['brutal-btn', variantMap[variant]]}>
   <slot />
 </a>
