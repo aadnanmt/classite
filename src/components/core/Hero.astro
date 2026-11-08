@@ -53,7 +53,7 @@ const {
       </div>
       {
         image ? (
-          <div class="relative h-77.5 w-6 md:h-77.5">
+          <div class="relative h-77.5 w-full md:h-77.5">
             <div
               class="hero-image"
               style={`background-image: url('${image}'); background-size: cover; background-position: center;`}
@@ -62,7 +62,7 @@ const {
           </div>
         ) : (
           <div class="hero-placeholder relative flex h-77.5 w-full items-center justify-center border-4 border-black md:h-77.5">
-            <span class="font-medium text-gray-500">{imageAlt || 'Gambar belum tersedia'}</span>
+            <span class="font-medium text-gray-500">{imageAlt || 'Gambarnya belum ada nih.'}</span>
           </div>
         )
       }

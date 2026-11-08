@@ -18,16 +18,8 @@ const sizeMap = {
 
 <section class:list={['text-center', sizeMap[size].pad]}>
   <h1 class={`${sizeMap[size].text} font-black leading-none tracking-tight`}>
-    {title}{
-      highlight && (
-        <span class="relative">
-          <>
-            <span class="bg-accent absolute inset-x-3 bottom-1 h-[30%] w-full" />
-            <span class="relative">{highlight}</span>
-          </>
-        </span>
-      )
-    }{after}
+    {title}
+    {highlight && <span class="highlight-grow">{highlight}</span>}{after}
   </h1>
   {description && <p class="mx-auto mt-4 max-w-xl text-lg text-gray-700">{description}</p>}
   <slot />
