@@ -1,7 +1,6 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro'
-import PageHeader from '../components/core/PageHeader.astro'
-import BrutalBtn from '../components/ui/BrutalBtn.astro'
+import Hero from '../components/core/Hero.astro'
 import BrutalCard from '../components/ui/BrutalCard.astro'
 import { IG_URL } from '../constants'
 
@@ -9,33 +8,35 @@ export const prerender = true
 ---
 
 <MainLayout title="Dashboard Kelas">
-  <PageHeader
+  <Hero
     title="FIBER"
-    highlight="OPTIC"
-    size="hero"
+    highlight=" OPTIC"
     description="Ruang Kelas Teknik Komputer & Jaringan"
-  >
-    <div class="mt-8 flex justify-center gap-4">
-      <BrutalBtn href="/about" variant="primary">Tentang</BrutalBtn>
-      <BrutalBtn href={IG_URL} variant="ghost" target="_blank"> Instagram </BrutalBtn>
+    image={undefined}
+    imageAlt="FIBER OPTIC"
+    primaryCta={{ label: 'Tentang', href: '/about' }}
+    secondaryCta={{ label: 'Instagram', href: IG_URL, target: '_blank' }}
+  />
+
+  <section class="pb-16">
+    <div class="container mx-auto max-w-5xl px-4">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <BrutalCard
+          title="Jadwal Pelajaran"
+          description="Mata pelajaran yang aktif hari ini."
+          href="/schedule"
+        >
+          <span class="underline-grow font-bold">Lihat Jadwal</span>
+        </BrutalCard>
+
+        <BrutalCard title="Galeri Kelas" description="Dokumentasi & memori kelas." href="/gallery">
+          <span class="underline-grow font-bold">Buka Galeri</span>
+        </BrutalCard>
+
+        <BrutalCard title="Pesan Anonim" description="Kirim pesan rahasia." href="/messages">
+          <span class="underline-grow font-bold">Kirim Pesan</span>
+        </BrutalCard>
+      </div>
     </div>
-  </PageHeader>
-
-  <section id="modules" class="grid max-w-5xl grid-cols-1 gap-6 pb-16 md:grid-cols-3">
-    <BrutalCard
-      title="Jadwal Pelajaran"
-      description="Cek mata pelajaran yang aktif hari ini."
-      href="/schedule"
-    >
-      <span class="underline-grow font-bold">Lihat Jadwal</span>
-    </BrutalCard>
-
-    <BrutalCard title="Galeri Kelas" description="Dokumentasi & memori kelas." href="/gallery">
-      <span class="underline-grow font-bold">Buka Galeri</span>
-    </BrutalCard>
-
-    <BrutalCard title="Pesan Anonim" description="Kirim pesan rahasia." href="/messages">
-      <span class="underline-grow font-bold">Kirim Pesan</span>
-    </BrutalCard>
   </section>
 </MainLayout>
