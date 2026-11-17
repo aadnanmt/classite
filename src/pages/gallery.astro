@@ -1,27 +1,33 @@
 ---
+import { getByDateDesc, formatDate } from '../lib/content.js'
+import GalleryCard from '../components/ui/GalleryCard.astro'
 import MainLayout from '../layouts/MainLayout.astro'
 import PageHeader from '../components/core/PageHeader.astro'
 
 export const prerender = true
+
+const entries = await getByDateDesc('gallery')
 ---
 
 <MainLayout title="Galeri" description="Dokumentasi & memori kelas">
   <PageHeader title="Galeri" highlight=" Kelas" description="Dokumentasi kelas." />
 
   <section id="galeri" class="mx-auto max-w-5xl pb-16">
-    <div class="grid grid-cols-2 gap-6 md:grid-cols-3">
-      <div class="shadow-brutal-md border-4 border-black bg-white p-6">
-        <div class="aspect-square bg-gray-200"></div>
-        <p class="mt-3 text-sm font-medium">Belum ada foto. Santai dulu.</p>
-      </div>
-      <div class="shadow-brutal-md border-4 border-black bg-white p-6">
-        <div class="aspect-square bg-gray-200"></div>
-        <p class="mt-3 text-sm font-medium">Belum ada foto. Santai dulu.</p>
-      </div>
-      <div class="shadow-brutal-md border-4 border-black bg-white p-6">
-        <div class="aspect-square bg-gray-200"></div>
-        <p class="mt-3 text-sm font-medium">Belum ada foto. Santai dulu.</p>
-      </div>
-    </div>
+    {
+      entries.length > 0 ? (
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {entries.map((entry) => (
+            <GalleryCard
+              title={entry.data.title}
+              caption={entry.data.caption}
+              image={entry.data.image}
+              date={entry.data.date ? formatDate(entry.data.date) : undefined}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="py-12 text-center text-sm text-gray-500">Belum ada foto nih</p>
+      )
+    }
   </section>
 </MainLayout>
