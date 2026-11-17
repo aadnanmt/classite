@@ -54,10 +54,10 @@ const {
       {
         image ? (
           <div class="relative h-77.5 w-full md:h-77.5">
-            <div
-              class="hero-image"
-              style={`background-image: url('${image}'); background-size: cover; background-position: center;`}
-              aria-label={imageAlt || title}
+            <img
+              src={image}
+              alt={imageAlt || title}
+              class="hero-image h-full w-full object-cover"
             />
           </div>
         ) : (
