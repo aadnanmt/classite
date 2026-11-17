@@ -1,10 +1,14 @@
 ---
+import { getCollection } from 'astro:content'
 import MainLayout from '../layouts/MainLayout.astro'
 import Hero from '../components/core/Hero.astro'
 import BrutalCard from '../components/ui/BrutalCard.astro'
+import Members from '../components/ui/Members.astro'
 import { IG_URL } from '../constants'
 
 export const prerender = true
+
+const members = await getCollection('members')
 ---
 
 <MainLayout title="Dashboard Kelas">
@@ -20,15 +24,7 @@ export const prerender = true
 
   <section class="pb-16">
     <div class="container mx-auto max-w-5xl px-4">
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <BrutalCard
-          title="Jadwal Pelajaran"
-          description="Mata pelajaran yang aktif hari ini."
-          href="/schedule"
-        >
-          <span class="underline-grow font-bold">Lihat Jadwal</span>
-        </BrutalCard>
-
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <BrutalCard title="Galeri Kelas" description="Dokumentasi & memori kelas." href="/gallery">
           <span class="underline-grow font-bold">Buka Galeri</span>
         </BrutalCard>
@@ -39,4 +35,6 @@ export const prerender = true
       </div>
     </div>
   </section>
+
+  <Members entries={members} />
 </MainLayout>

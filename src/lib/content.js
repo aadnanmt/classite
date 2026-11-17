@@ -23,17 +23,6 @@ export const getSingleton = async (collection) => {
 }
 
 /**
- * get multiple entries sorted by day order
- * @param {'schedule'} collection
- * @returns {Promise<any[]>}
- */
-export const getByDayOrder = async (collection) => {
-  const entries = await getCollection(collection)
-  const DAY_ORDER = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu']
-  return entries.sort((a, b) => DAY_ORDER.indexOf(a.data.day) - DAY_ORDER.indexOf(b.data.day))
-}
-
-/**
  * get multiple entries sorted by date descending
  * @param {'gallery'} collection
  * @returns {Promise<any[]>}

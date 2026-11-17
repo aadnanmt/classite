@@ -11,18 +11,6 @@ const about = defineCollection({
   }),
 })
 
-const schedule = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: 'src/content/schedule' }),
-  schema: z.object({
-    title: z.string(),
-    day: z.string(),
-    time: z.string(),
-    subject: z.string(),
-    teacher: z.string().optional(),
-    location: z.string().optional(),
-  }),
-})
-
 const gallery = defineCollection({
   loader: glob({ pattern: '**/*.md', base: 'src/content/gallery' }),
   schema: z.object({
@@ -43,4 +31,4 @@ const members = defineCollection({
   }),
 })
 
-export const collections = { about, schedule, gallery, members }
+export const collections = { about, gallery, members }
