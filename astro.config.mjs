@@ -4,7 +4,10 @@ import tailwindcss from '@tailwindcss/vite'
 import sitemap from '@astrojs/sitemap'
 import { execSync } from 'node:child_process'
 
-const commitHash = execSync('git rev-parse --short HEAD').toString().trim()
+let commitHash = 'unknown'
+try {
+  commitHash = execSync('git rev-parse --short HEAD').toString().trim()
+} catch {}
 
 /** CF=1 build/dev with adapter (Cloudflare Images + KV emulation).
  * without gate, dev local runs without adapter; soo.. much fasterr.
