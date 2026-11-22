@@ -1,5 +1,6 @@
 ---
 import { getSingleton } from '../lib/content.js'
+import { getConfig } from '../lib/content.js'
 import MainLayout from '../layouts/MainLayout.astro'
 import PageHeader from '../components/core/PageHeader.astro'
 
@@ -9,10 +10,13 @@ const {
   data: { title, description, heroImage, heroAlt },
   Content,
 } = await getSingleton('about')
+
+const config = await getConfig()
+const header = config.about.header
 ---
 
 <MainLayout title={title} description={description}>
-  <PageHeader title="Tentang" highlight=" Kelas" description={description} />
+  <PageHeader title={header.title} highlight={header.highlight} description={description} />
   {
     heroImage && (
       <img

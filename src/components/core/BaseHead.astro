@@ -1,10 +1,18 @@
 ---
-import { SITE_NAME, SITE_DESCRIPTION } from '../../constants'
 import type { PageProps } from '../../types'
 
-const { title = SITE_NAME, description = SITE_DESCRIPTION } = Astro.props as PageProps
+interface Props extends PageProps {
+  siteName: string
+  siteDescription: string
+  siteOgImage: string
+}
+
+const { title, description, ogImage, siteName, siteOgImage } = Astro.props as Props
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
+const ogImageURL = ogImage
+  ? new URL(ogImage, Astro.site ?? Astro.url.origin).href
+  : new URL(siteOgImage, Astro.site ?? Astro.url.origin).href
 ---
 
 <meta charset="UTF-8" />
@@ -12,7 +20,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
 <meta name="generator" content={Astro.generator} />
 <meta name="description" content={description} />
 
-<title>{SITE_NAME} | {title}</title>
+<title>{siteName} | {title}</title>
 <link rel="canonical" href={canonicalURL} />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,3 +29,4 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
+<meta property="og:image" content={ogImageURL} />

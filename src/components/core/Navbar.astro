@@ -1,26 +1,25 @@
 ---
 import Container from '../ui/Container.astro'
-import { SITE_NAME } from '../../constants'
 import type { Link } from '../../types'
 
-const links: Link[] = [
-  { label: 'Beranda', href: '/' },
-  { label: 'Tentang', href: '/about' },
-  { label: 'Galeri', href: '/gallery' },
-  { label: 'Pesan', href: '/messages' },
-]
+interface Props {
+  navLinks: Link[]
+  siteName: string
+}
+
+const { navLinks, siteName } = Astro.props as Props
 ---
 
 <header class="group border-b-3 border-black bg-white" id="main-header">
   <Container class="flex h-16 items-center justify-between">
-    <a href="/" class="text-xl font-black tracking-tight">{SITE_NAME}</a>
+    <a href="/" class="text-xl font-black tracking-tight">{siteName}</a>
 
     <nav
       class="bg-cream absolute inset-x-0 top-16 hidden flex-col items-center justify-center border-b-3 border-black px-4 py-4 group-[.menu-open]:z-50 group-[.menu-open]:flex sm:static sm:z-auto sm:flex sm:flex-1 sm:flex-row sm:justify-center sm:border-0 sm:bg-transparent sm:py-0"
       id="nav-links"
     >
       {
-        links.map((link) => (
+        navLinks.map((link) => (
           <a href={link.href} class="text-md px-4 py-3 font-medium sm:py-0">
             <span class="underline-grow">{link.label}</span>
           </a>

@@ -1,6 +1,62 @@
 // content collection helper
 import { getCollection, render } from 'astro:content'
 
+/** @type {Promise<any> | null} */
+let configPromise = null
+
+/**
+ * get singleton config (e.g. config.yaml)
+ * cached after first call
+ * @returns {Promise<any>}
+ */
+export const getConfig = async () => {
+  if (configPromise) return configPromise
+  configPromise = (async () => {
+    const entries = await getCollection('config')
+    const entry = entries[0]
+    if (!entry) {
+      // fallback for DX: avoid hard failure during dev if config not configured
+      return {
+        site: { name: '', description: '', repoUrl: '', igUrl: '' },
+        hero: {
+          title: '',
+          highlight: '',
+          description: '',
+          image: '',
+          imageAlt: '',
+          placeholder: '',
+          primaryCta: { label: '', href: '' },
+          secondaryCta: { label: '', href: '', target: '' },
+        },
+        nav: { links: [] },
+        index: { pageTitle: '', cards: [] },
+        messages: {
+          page: { title: '', description: '' },
+          header: { title: '', highlight: '', description: '' },
+          form: {
+            label: '',
+            placeholder: '',
+            maxLength: 500,
+            submitLabel: '',
+            sendingText: '',
+            emptyState: '',
+          },
+        },
+        about: { header: { title: '', highlight: '' } },
+        gallery: {
+          page: { title: '', description: '' },
+          header: { title: '', highlight: '', description: '' },
+          emptyState: '',
+        },
+        members: { section: { title: '', subtitle: '' }, emptyState: '' },
+        notFound: { title: '404', description: '', ctaLabel: '', ctaHref: '/' },
+      }
+    }
+    return entry.data
+  })()
+  return configPromise
+}
+
 /**
  * get single entry from singleton collection (e.g. about)
  * @param {'about'} collection
@@ -10,9 +66,8 @@ export const getSingleton = async (collection) => {
   const entries = await getCollection(collection)
   const entry = entries[0]
   if (!entry) {
-    /**fallback for DX:
-     * avoid hard failure during dev if content not configure
-     */
+    // fallback for DX:
+    // avoid hard failure during dev if content not configure
     return {
       data: { title: 'Bentar, belum diseting apa apa nih', description: 'Isi koleksimu dulu yuk!' },
       Content: '<p class="text-center py-8">Kontennya belum siap tampil, nih</p>',

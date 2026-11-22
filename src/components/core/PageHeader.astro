@@ -2,12 +2,11 @@
 interface Props {
   title: string
   highlight?: string
-  after?: string
   description?: string
   size?: 'page' | 'hero' | 'display'
 }
 
-const { title, highlight, after, description, size = 'page' } = Astro.props
+const { title, highlight, description, size = 'page' } = Astro.props
 
 const sizeMap = {
   page: { text: 'text-page', pad: 'py-16 md:py-24' },
@@ -19,7 +18,7 @@ const sizeMap = {
 <section class:list={['text-center', sizeMap[size].pad]}>
   <h1 class={`${sizeMap[size].text} font-black leading-none tracking-tight`}>
     {title}
-    {highlight && <span class="highlight-grow">{highlight}</span>}{after}
+    {highlight && <span class="highlight-grow">{highlight}</span>}
   </h1>
   {description && <p class="mx-auto mt-4 max-w-xl text-lg text-gray-700">{description}</p>}
   <slot />

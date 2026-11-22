@@ -3,14 +3,20 @@ import { getByDateDesc, formatDate } from '../lib/content.js'
 import GalleryCard from '../components/ui/GalleryCard.astro'
 import MainLayout from '../layouts/MainLayout.astro'
 import PageHeader from '../components/core/PageHeader.astro'
+import { getConfig } from '../lib/content.js'
 
 export const prerender = true
+
+const config = await getConfig()
+const page = config.gallery.page
+const header = config.gallery.header
+const emptyState = config.gallery.emptyState
 
 const entries = await getByDateDesc('gallery')
 ---
 
-<MainLayout title="Galeri" description="Dokumentasi & memori kelas">
-  <PageHeader title="Galeri" highlight=" Kelas" description="Dokumentasi kelas." />
+<MainLayout title={page.title} description={page.description}>
+  <PageHeader title={header.title} highlight={header.highlight} description={header.description} />
 
   <section id="galeri" class="mx-auto max-w-5xl pb-16">
     {
@@ -26,7 +32,7 @@ const entries = await getByDateDesc('gallery')
           ))}
         </div>
       ) : (
-        <p class="py-12 text-center text-sm text-gray-500">Belum ada foto nih</p>
+        <p class="py-12 text-center text-sm text-gray-500">{emptyState}</p>
       )
     }
   </section>

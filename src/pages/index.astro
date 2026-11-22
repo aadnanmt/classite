@@ -1,37 +1,40 @@
 ---
 import { getCollection } from 'astro:content'
+import { getConfig } from '../lib/content.js'
 import MainLayout from '../layouts/MainLayout.astro'
 import Hero from '../components/core/Hero.astro'
 import BrutalCard from '../components/ui/BrutalCard.astro'
 import Members from '../components/ui/Members.astro'
-import { IG_URL } from '../constants'
 
 export const prerender = true
 
-const members = await getCollection('members')
+const [config, members] = await Promise.all([getConfig(), getCollection('members')])
 ---
 
-<MainLayout title="Dashboard Kelas">
+<MainLayout title={config.index.pageTitle}>
   <Hero
-    title="FIBER"
-    highlight=" OPTIC"
-    description="Ruang Kelas Teknik Komputer & Jaringan"
-    image={undefined}
-    imageAlt="FIBER OPTIC"
-    primaryCta={{ label: 'Tentang', href: '/about' }}
-    secondaryCta={{ label: 'Instagram', href: IG_URL, target: '_blank' }}
+    title={config.hero.title}
+    highlight={config.hero.highlight}
+    description={config.hero.description}
+    image={config.hero.image}
+    imageAlt={config.hero.imageAlt}
+    placeholder={config.hero.placeholder}
+    primaryCta={config.hero.primaryCta}
+    secondaryCta={config.hero.secondaryCta}
   />
 
   <section class="pb-16">
     <div class="container mx-auto max-w-5xl px-4">
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <BrutalCard title="Galeri Kelas" description="Dokumentasi & memori kelas." href="/gallery">
-          <span class="underline-grow font-bold">Buka Galeri</span>
-        </BrutalCard>
-
-        <BrutalCard title="Pesan Anonim" description="Kirim pesan rahasia." href="/messages">
-          <span class="underline-grow font-bold">Kirim Pesan</span>
-        </BrutalCard>
+        {
+          config.index.cards.map(
+            (card: { title: string; description: string; href: string; cta: string }) => (
+              <BrutalCard title={card.title} description={card.description} href={card.href}>
+                <span class="underline-grow font-bold">{card.cta}</span>
+              </BrutalCard>
+            ),
+          )
+        }
       </div>
     </div>
   </section>

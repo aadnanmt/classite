@@ -1,21 +1,27 @@
 ---
-import { SITE_NAME, REPO_URL, IG_URL } from '../../constants'
+interface Props {
+  siteName: string
+  repoUrl: string
+  igUrl: string
+}
+
+const { siteName, repoUrl, igUrl } = Astro.props as Props
 ---
 
 <footer class="mt-auto border-t-4 border-black bg-white py-10">
   <div class="container mx-auto grid max-w-5xl grid-cols-1 items-center gap-6 px-4 md:grid-cols-3">
     <div class="text-center font-bold md:text-left">
       <a href="/" class="flex items-center justify-center gap-2 md:justify-start">
-        <span class="text-xl">{SITE_NAME}</span>
+        <span class="text-xl">{siteName}</span>
       </a>
     </div>
     <div class="text-center">
-      <p class="text-sm font-medium">&copy; 2026 {SITE_NAME}. All rights reserved.</p>
+      <p class="text-sm font-medium">&copy; 2026 {siteName}. All rights reserved.</p>
       <p class="mt-1 font-mono text-xs text-gray-700">{__COMMIT__}</p>
     </div>
     <div class="flex justify-center gap-5 md:justify-end">
       <a
-        href={`${REPO_URL}`}
+        href={repoUrl}
         target="_blank"
         class="transition-all duration-200 hover:translate-y-0.5"
         aria-label="GitHub"
@@ -27,7 +33,7 @@ import { SITE_NAME, REPO_URL, IG_URL } from '../../constants'
         >
       </a>
       <a
-        href={`${IG_URL}`}
+        href={igUrl}
         target="_blank"
         class="transition-all duration-200 hover:translate-y-0.5"
         aria-label="Instagram"

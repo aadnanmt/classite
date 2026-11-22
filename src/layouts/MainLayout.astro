@@ -6,21 +6,29 @@ import Navbar from '../components/core/Navbar.astro'
 import Footer from '../components/core/Footer.astro'
 import Container from '../components/ui/Container.astro'
 import type { PageProps } from '../types'
+import { getConfig } from '../lib/content.js'
 
 const { title, description } = Astro.props as PageProps
+const config = await getConfig()
 ---
 
 <!doctype html>
 <html lang="id">
   <head>
-    <BaseHead title={title} description={description} />
+    <BaseHead
+      title={title}
+      description={description}
+      siteName={config.site.name}
+      siteDescription={config.site.description}
+      siteOgImage={config.site.ogImage}
+    />
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" />
     <!-- htmx 2.0.10 -->
     <script is:inline src="/htmx.min.js"></script>
   </head>
   <body class="bg-cream flex min-h-screen flex-col font-sans text-black antialiased">
-    <Navbar />
+    <Navbar navLinks={config.nav.links} siteName={config.site.name} />
 
     <main class="grow py-8">
       <Container>
@@ -28,6 +36,6 @@ const { title, description } = Astro.props as PageProps
       </Container>
     </main>
 
-    <Footer />
+    <Footer siteName={config.site.name} repoUrl={config.site.repoUrl} igUrl={config.site.igUrl} />
   </body>
 </html>

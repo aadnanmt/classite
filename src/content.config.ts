@@ -2,6 +2,105 @@ import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'zod'
 
+const config = defineCollection({
+  loader: glob({ pattern: 'config.yaml', base: 'src/content' }),
+  schema: z.object({
+    site: z.object({
+      name: z.string(),
+      description: z.string(),
+      repoUrl: z.string(),
+      igUrl: z.string(),
+      ogImage: z.string(),
+    }),
+    hero: z.object({
+      title: z.string(),
+      highlight: z.string(),
+      description: z.string(),
+      image: z.string(),
+      imageAlt: z.string(),
+      placeholder: z.string(),
+      primaryCta: z.object({
+        label: z.string(),
+        href: z.string(),
+      }),
+      secondaryCta: z.object({
+        label: z.string(),
+        href: z.string(),
+        target: z.string().optional(),
+      }),
+    }),
+    nav: z.object({
+      links: z.array(
+        z.object({
+          label: z.string(),
+          href: z.string(),
+        }),
+      ),
+    }),
+    index: z.object({
+      pageTitle: z.string(),
+      cards: z.array(
+        z.object({
+          title: z.string(),
+          description: z.string(),
+          href: z.string(),
+          cta: z.string(),
+        }),
+      ),
+    }),
+    messages: z.object({
+      page: z.object({
+        title: z.string(),
+        description: z.string(),
+      }),
+      header: z.object({
+        title: z.string(),
+        highlight: z.string(),
+        description: z.string(),
+      }),
+      form: z.object({
+        label: z.string(),
+        placeholder: z.string(),
+        maxLength: z.number(),
+        submitLabel: z.string(),
+        sendingText: z.string(),
+        emptyState: z.string(),
+      }),
+    }),
+    about: z.object({
+      header: z.object({
+        title: z.string(),
+        highlight: z.string(),
+      }),
+    }),
+    gallery: z.object({
+      page: z.object({
+        title: z.string(),
+        description: z.string(),
+      }),
+      header: z.object({
+        title: z.string(),
+        highlight: z.string(),
+        description: z.string(),
+      }),
+      emptyState: z.string(),
+    }),
+    members: z.object({
+      section: z.object({
+        title: z.string(),
+        subtitle: z.string(),
+      }),
+      emptyState: z.string(),
+    }),
+    notFound: z.object({
+      title: z.string(),
+      description: z.string(),
+      ctaLabel: z.string(),
+      ctaHref: z.string(),
+    }),
+  }),
+})
+
 const about = defineCollection({
   loader: glob({ pattern: '**/*.md', base: 'src/content/about' }),
   schema: z.object({
@@ -12,7 +111,7 @@ const about = defineCollection({
 })
 
 const gallery = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: 'src/content/gallery' }),
+  loader: glob({ pattern: '**/*.yaml', base: 'src/content/gallery' }),
   schema: z.object({
     title: z.string(),
     caption: z.string().optional(),
@@ -22,7 +121,7 @@ const gallery = defineCollection({
 })
 
 const members = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: 'src/content/members' }),
+  loader: glob({ pattern: '**/*.yaml', base: 'src/content/members' }),
   schema: z.object({
     quote: z.string(),
     name: z.string(),
@@ -31,4 +130,4 @@ const members = defineCollection({
   }),
 })
 
-export const collections = { about, gallery, members }
+export const collections = { config, about, gallery, members }

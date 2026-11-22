@@ -4,6 +4,7 @@ site:
   repoUrl: 'https://github.com/aadnanmt/classite'
   igUrl: 'https://www.instagram.com/fibreeoptic_gankk/'
   ogImage: 'https://cdn.nanoolabs.dev/labs/classite/images/events/after_carnival_edu.webp'
+  # siteUrl defined in astro.config.mjs (used for sitemap, canonical, robots.txt)
 
 hero:
   title: 'FIBER'

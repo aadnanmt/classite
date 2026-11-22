@@ -10,6 +10,7 @@ interface Props {
   secondaryCta?: Link
   image?: string
   imageAlt?: string
+  placeholder?: string
   class?: string
 }
 
@@ -21,6 +22,7 @@ const {
   secondaryCta,
   image,
   imageAlt,
+  placeholder,
   class: className,
 } = Astro.props
 ---
@@ -62,7 +64,9 @@ const {
           </div>
         ) : (
           <div class="hero-placeholder relative flex h-77.5 w-full items-center justify-center border-4 border-black md:h-77.5">
-            <span class="font-medium text-gray-500">{imageAlt || 'Gambarnya belum ada nih.'}</span>
+            <span class="font-medium text-gray-500">
+              {imageAlt || placeholder || 'Gambarnya belum ada nih.'}
+            </span>
           </div>
         )
       }

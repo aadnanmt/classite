@@ -2,14 +2,18 @@
 import MainLayout from '../layouts/MainLayout.astro'
 import PageHeader from '../components/core/PageHeader.astro'
 import BrutalBtn from '../components/ui/BrutalBtn.astro'
+import { getConfig } from '../lib/content.js'
 
 export const prerender = true
+
+const config = await getConfig()
+const notFound = config.notFound
 ---
 
-<MainLayout title="404">
-  <PageHeader title="404" size="display" description="Yahh! Halaman gak ketemu, nih.">
+<MainLayout title={notFound.title}>
+  <PageHeader title={notFound.title} size="display" description={notFound.description}>
     <div class="mt-8 flex justify-center">
-      <BrutalBtn href="/" variant="primary">Yuk Balik</BrutalBtn>
+      <BrutalBtn href={notFound.ctaHref} variant="primary">{notFound.ctaLabel}</BrutalBtn>
     </div>
   </PageHeader>
 </MainLayout>
