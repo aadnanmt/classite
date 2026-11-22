@@ -1,0 +1,40 @@
+---
+import MemberCard from './MemberCard.astro'
+import { getConfig } from '../../lib/content.js'
+
+interface Props {
+  entries: Array<{ data: { quote: string; name: string; role: string; image?: string } }>
+}
+
+const { entries } = Astro.props
+const config = await getConfig()
+const members = config.members
+---
+
+<section class="py-16">
+  <div class="container mx-auto max-w-5xl px-4">
+    <header class="mb-12 text-center">
+      <h2 class="text-6xl leading-none font-black tracking-tight md:text-8xl">
+        {members.section.title}
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-gray-700">{members.section.subtitle}</p>
+    </header>
+
+    {
+      entries.length > 0 ? (
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {entries.map((entry) => (
+            <MemberCard
+              quote={entry.data.quote}
+              name={entry.data.name}
+              role={entry.data.role}
+              image={entry.data.image}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="py-12 text-center text-gray-500">{members.emptyState}</p>
+      )
+    }
+  </div>
+</section>
