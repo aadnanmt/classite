@@ -1,6 +1,7 @@
 export interface PageProps {
   title?: string
   description?: string
+  ogImage?: string
 }
 
 export type BrutalVariant = 'primary' | 'ghost'

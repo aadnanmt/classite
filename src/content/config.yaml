@@ -1,0 +1,87 @@
+site:
+  name: 'FIBER OPTIC'
+  description: 'Ruang Kelas Teknik Komputer & Jaringan FOURFO'
+  repoUrl: 'https://github.com/aadnanmt/classite'
+  igUrl: 'https://www.instagram.com/fibreeoptic_gankk/'
+  ogImage: 'https://cdn.nanoolabs.dev/labs/classite/images/events/after_carnival_edu.webp'
+
+hero:
+  title: 'FIBER'
+  highlight: ' OPTIC'
+  description: 'Ruang Kelas Teknik Komputer & Jaringan'
+  image: 'https://cdn.nanoolabs.dev/labs/classite/images/events/after_carnival_edu.webp'
+  imageAlt: 'FIBER OPTIC'
+  placeholder: 'Gambarnya belum ada nih.'
+  primaryCta:
+    label: 'Tentang'
+    href: '/about'
+  secondaryCta:
+    label: 'Instagram'
+    href: 'https://www.instagram.com/fibreeoptic_gankk/'
+    target: '_blank'
+
+nav:
+  links:
+    - label: 'Beranda'
+      href: '/'
+    - label: 'Tentang'
+      href: '/about'
+    - label: 'Galeri'
+      href: '/gallery'
+    - label: 'Pesan'
+      href: '/messages'
+
+index:
+  pageTitle: 'Dashboard Kelas'
+  cards:
+    - title: 'Galeri Kelas'
+      description: 'Dokumentasi & memori kelas.'
+      href: '/gallery'
+      cta: 'Buka Galeri'
+    - title: 'Pesan Anonim'
+      description: 'Kirim pesan rahasia.'
+      href: '/messages'
+      cta: 'Kirim Pesan'
+
+messages:
+  page:
+    title: 'Pesan Anonim'
+    description: 'Kirim pesan rahasia tanpa identitas'
+  header:
+    title: 'Pesan'
+    highlight: ' Anonim'
+    description: 'Kirim pesan rahasiamu. Identitas kamu aman kok.'
+  form:
+    label: 'Pesan'
+    placeholder: 'Ketik pesanmu di sini, yaa...'
+    maxLength: 500
+    submitLabel: 'Kirim'
+    sendingText: 'Bentar, ini lagi mengirim...'
+    emptyState: 'Belum ada pesan yang nongol. Mulai duluan yuk!'
+
+about:
+  header:
+    title: 'Tentang'
+    highlight: ' Kelas'
+
+gallery:
+  page:
+    title: 'Galeri'
+    description: 'Dokumentasi & memori kelas'
+  header:
+    title: 'Galeri'
+    highlight: ' Kelas'
+    description: 'Dokumentasi kelas.'
+  emptyState: 'Belum ada foto nih'
+
+members:
+  section:
+    title: 'Cerita'
+    subtitle: 'Sedikit cerita dari anggota kelas'
+  emptyState: 'Masih sepi nih. Yuk, jadi yang pertama cerita!'
+
+notFound:
+  title: '404'
+  description: 'Yahh! Halaman gak ketemu, nih.'
+  ctaLabel: 'Yuk Balik'
+  ctaHref: '/'
