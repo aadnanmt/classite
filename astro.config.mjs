@@ -9,14 +9,13 @@ try {
   commitHash = execSync('git rev-parse --short HEAD').toString().trim()
 } catch {}
 
-/** CF=1 build/dev with adapter (Cloudflare Images + KV emulation).
- * without gate, dev local runs without adapter; soo.. much fasterr.
- * output flip WITH adapter:
- * static = everything prerender (default true),
- * server = on demand default, static page opt out via literal `prerender = true`.
- * route-level prerender MUST stay literal, astro resolve it by AST extraction,
- * any expression/identifier is silently ignore (fallback to default).
- */
+// CF=1 build/dev with adapter (Cloudflare Images + KV emulation).
+// without gate, dev local runs without adapter; soo.. much fasterr.
+// output flip WITH adapter:
+// static = everything prerender (default true),
+// server = on demand default, static page opt out via literal `prerender = true`.
+//  route-level prerender MUST stay literal, astro resolve it by AST extraction,
+//any expression/identifier is silently ignore (fallback to default).
 
 const useCF = process.env.CF === '1'
 /** @type {import('astro').AstroIntegration | undefined} */
@@ -28,7 +27,7 @@ if (useCF) {
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://fo.nanoolabs.dev',
+  site: 'https://fo.bynan.dev',
   output: useCF ? 'server' : 'static',
   adapter,
   integrations: [sitemap()],
