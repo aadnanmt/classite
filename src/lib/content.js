@@ -84,7 +84,7 @@ export const getSingleton = async (collection) => {
  */
 export const getByDateDesc = async (collection) => {
   const entries = await getCollection(collection)
-  return entries.sort((a, b) => {
+  return [...entries].sort((a, b) => {
     const dateA = a.data.date ? new Date(a.data.date).getTime() : 0
     const dateB = b.data.date ? new Date(b.data.date).getTime() : 0
     return dateB - dateA
