@@ -61,9 +61,13 @@ messages:
     emptyState: 'Belum ada pesan yang nongol. Mulai duluan yuk!'
 
 about:
+  page:
+    title: 'Tentang Kelas'
+    description: 'Kenalan sama kelas kita yuk!'
   header:
     title: 'Tentang'
     highlight: ' Kelas'
+    description: 'Kenalan sama ruang kelas kita yuk!'
 
 gallery:
   page:

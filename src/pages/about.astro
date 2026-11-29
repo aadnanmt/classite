@@ -7,21 +7,22 @@ import PageHeader from '../components/core/PageHeader.astro'
 export const prerender = true
 
 const {
-  data: { title, description, heroImage, heroAlt },
+  data: { heroImage, heroAlt },
   Content,
 } = await getSingleton('about')
 
 const config = await getConfig()
+const page = config.about.page
 const header = config.about.header
 ---
 
-<MainLayout title={title} description={description}>
-  <PageHeader title={header.title} highlight={header.highlight} description={description} />
+<MainLayout title={page.title} description={page.description}>
+  <PageHeader title={header.title} highlight={header.highlight} description={header.description} />
   {
     heroImage && (
       <img
         src={heroImage}
-        alt={heroAlt || title}
+        alt={heroAlt || page.title}
         class="shadow-brutal-md mx-auto mt-8 w-full max-w-3xl border-4 border-black"
       />
     )
