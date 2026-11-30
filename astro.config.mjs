@@ -39,14 +39,14 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Space Grotesk',
+      name: 'Archivo',
       cssVariable: '--font-sans',
       weights: ['300 700'],
       fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
     },
     {
       provider: fontProviders.fontsource(),
-      name: 'JetBrains Mono',
+      name: 'Space Mono',
       cssVariable: '--font-mono',
       weights: ['400 700'],
       fallbacks: ['ui-monospace', 'SF Mono', 'monospace'],
