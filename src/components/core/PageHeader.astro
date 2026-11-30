@@ -15,11 +15,11 @@ const sizeMap = {
 }
 ---
 
-<section class:list={['text-center', sizeMap[size].pad]}>
+<header class:list={['text-center', sizeMap[size].pad]}>
   <h1 class={`${sizeMap[size].text} font-black leading-none tracking-tight`}>
     {title}
     {highlight && <span class="highlight-grow">{highlight}</span>}
   </h1>
   {description && <p class="mx-auto mt-4 max-w-xl text-lg text-gray-700">{description}</p>}
   <slot />
-</section>
+</header>
