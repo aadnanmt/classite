@@ -11,7 +11,7 @@ export const prerender = true
 const [config, members] = await Promise.all([getConfig(), getCollection('members')])
 ---
 
-<MainLayout title={config.index.pageTitle}>
+<MainLayout title={config.index.pageTitle} description={config.site.description}>
   <Hero
     title={config.hero.title}
     highlight={config.hero.highlight}

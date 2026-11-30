@@ -7,12 +7,46 @@ interface Props extends PageProps {
   siteOgImage: string
 }
 
-const { title, description, ogImage, siteName, siteOgImage } = Astro.props as Props
+const {
+  title,
+  description,
+  ogImage,
+  type = 'website',
+  jsonLd = [],
+  noindex = false,
+  siteName,
+  siteDescription,
+  siteOgImage,
+} = Astro.props as Props
+
+// home = brand + tagline; other pages = page title | brand
+const fullTitle =
+  !title || Astro.url.pathname === '/'
+    ? `${siteName} | ${siteDescription}`
+    : `${title} | ${siteName}`
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
 const ogImageURL = ogImage
   ? new URL(ogImage, Astro.site ?? Astro.url.origin).href
   : new URL(siteOgImage, Astro.site ?? Astro.url.origin).href
+// og spec default when source image carries no metadata
+const og = { width: 1200, height: 630 }
+const home = new URL('/', Astro.site ?? Astro.url.origin).href
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteName,
+    description: siteDescription,
+    url: home,
+    inLanguage: 'id',
+    publisher: { '@type': 'Organization', name: siteName, url: home },
+  },
+  ...jsonLd.map((d) => ({ '@context': 'https://schema.org', ...d })),
+]
+// escape < so it can't break out of script tag
+const schemaJson = JSON.stringify(schema).replace(/</g, '\\u003c')
 ---
 
 <meta charset="UTF-8" />
@@ -20,13 +54,24 @@ const ogImageURL = ogImage
 <meta name="generator" content={Astro.generator} />
 <meta name="description" content={description} />
 
-<title>{siteName} | {title}</title>
-<link rel="canonical" href={canonicalURL} />
+<title>{fullTitle}</title>
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-<meta property="og:type" content="website" />
-<meta property="og:title" content={title} />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:image" content={ogImageURL} />
+<meta property="og:image:width" content={String(og.width)} />
+<meta property="og:image:height" content={String(og.height)} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageURL} />
+
+<script is:inline type="application/ld+json" set:html={schemaJson} />

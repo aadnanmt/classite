@@ -8,7 +8,7 @@ import Container from '../components/ui/Container.astro'
 import type { PageProps } from '../types'
 import { getConfig } from '../lib/content.js'
 
-const { title, description } = Astro.props as PageProps
+const { title, description, ogImage, type, jsonLd, noindex } = Astro.props as PageProps
 const config = await getConfig()
 ---
 
@@ -18,6 +18,10 @@ const config = await getConfig()
     <BaseHead
       title={title}
       description={description}
+      ogImage={ogImage}
+      type={type}
+      jsonLd={jsonLd}
+      noindex={noindex}
       siteName={config.site.name}
       siteDescription={config.site.description}
       siteOgImage={config.site.ogImage}
