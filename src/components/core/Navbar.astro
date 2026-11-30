@@ -15,16 +15,24 @@ const { navLinks, siteName } = Astro.props as Props
     <a href="/" class="text-xl font-black tracking-tight">{siteName}</a>
 
     <nav
-      class="bg-cream absolute inset-x-0 top-16 flex hidden flex-col items-center justify-center border-b-3 border-black px-4 py-4 group-[.menu-open]:z-50 group-[.menu-open]:flex sm:inset-auto sm:top-1/2 sm:left-1/2 sm:flex sm:-translate-x-1/2 sm:-translate-y-1/2 sm:flex-row sm:border-0 sm:bg-transparent sm:py-0"
+      class="bg-cream absolute inset-x-0 top-16 flex hidden flex-col items-center justify-center border-b-3 border-black px-4 py-4 group-[.menu-open]:z-50 group-[.menu-open]:flex sm:inset-auto sm:top-1/2 sm:left-1/2 sm:flex sm:-translate-x-1/2 sm:-translate-y-1/2 sm:border-0 sm:bg-transparent sm:py-0"
       id="nav-links"
+      aria-label="Main"
     >
-      {
-        navLinks.map((link) => (
-          <a href={link.href} class="text-md px-4 py-3 font-medium sm:py-0">
-            <span class="underline-grow">{link.label}</span>
-          </a>
-        ))
-      }
+      <ul
+        role="list"
+        class="m-0 flex list-none flex-col items-center gap-4 p-0 sm:flex-row sm:gap-0"
+      >
+        {
+          navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-md block px-4 py-3 font-medium sm:py-0">
+                <span class="underline-grow">{link.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </nav>
 
     <mobile-button>
