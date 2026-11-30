@@ -1,0 +1,28 @@
+---
+import type { Link } from '../../types'
+
+interface Props {
+  text: string
+  href?: Link
+}
+
+const { text, href } = Astro.props
+---
+
+<div class="bg-accent border-b-3 border-black py-2 text-center">
+  <p class="text-sm font-bold">
+    {text}
+    {
+      href && (
+        <a
+          href={href.href}
+          target={href.target}
+          rel={href.target === '_blank' ? 'noopener noreferrer' : undefined}
+          class="underline-grow ml-1"
+        >
+          {href.label}
+        </a>
+      )
+    }
+  </p>
+</div>
