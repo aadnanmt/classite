@@ -29,8 +29,27 @@ export const getConfig = async () => {
           secondaryCta: { label: '', href: '', target: '' },
         },
         nav: { links: [] },
-        index: { pageTitle: '', cards: [] },
+        index: {
+          pageTitle: '',
+          gallery: {
+            section: { title: '', subtitle: '' },
+            limit: 3,
+            seeMoreLabel: '',
+            seeMoreHref: '/gallery',
+          },
+          members: { limit: 5, seeMoreLabel: '', seeMoreHref: '/stories' },
+        },
         messages: {
+          turnstile: { enabled: false },
+          responses: {
+            empty: '',
+            tooLong: '',
+            verifyFailed: '',
+            dbDown: '',
+            saveFailed: '',
+            success: '',
+            fetchFailed: '',
+          },
           page: { title: '', description: '' },
           header: { title: '', highlight: '', description: '' },
           form: {
@@ -42,13 +61,29 @@ export const getConfig = async () => {
             emptyState: '',
           },
         },
-        about: { header: { title: '', highlight: '' } },
+        about: {
+          page: { title: '', description: '' },
+          stats: [],
+          header: { title: '', highlight: '', description: '' },
+        },
         gallery: {
           page: { title: '', description: '' },
           header: { title: '', highlight: '', description: '' },
           emptyState: '',
         },
         members: { section: { title: '', subtitle: '' }, emptyState: '' },
+        stories: {
+          page: { title: '', description: '' },
+          header: { title: '', highlight: '', description: '' },
+          emptyState: '',
+        },
+        cta: {
+          title: '',
+          description: '',
+          buttonLabel: '',
+          buttonHref: '/messages',
+          buttonTarget: undefined,
+        },
         notFound: { title: '404', description: '', ctaLabel: '', ctaHref: '/' },
       }
     }

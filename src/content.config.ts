@@ -39,16 +39,34 @@ const config = defineCollection({
     }),
     index: z.object({
       pageTitle: z.string(),
-      cards: z.array(
-        z.object({
+      gallery: z.object({
+        section: z.object({
           title: z.string(),
-          description: z.string(),
-          href: z.string(),
-          cta: z.string(),
+          subtitle: z.string(),
         }),
-      ),
+        limit: z.number(),
+        seeMoreLabel: z.string(),
+        seeMoreHref: z.string(),
+      }),
+      members: z.object({
+        limit: z.number(),
+        seeMoreLabel: z.string(),
+        seeMoreHref: z.string(),
+      }),
     }),
     messages: z.object({
+      turnstile: z.object({
+        enabled: z.boolean(),
+      }),
+      responses: z.object({
+        empty: z.string(),
+        tooLong: z.string(),
+        verifyFailed: z.string(),
+        dbDown: z.string(),
+        saveFailed: z.string(),
+        success: z.string(),
+        fetchFailed: z.string(),
+      }),
       page: z.object({
         title: z.string(),
         description: z.string(),
@@ -68,9 +86,20 @@ const config = defineCollection({
       }),
     }),
     about: z.object({
+      page: z.object({
+        title: z.string(),
+        description: z.string(),
+      }),
+      stats: z.array(
+        z.object({
+          value: z.string(),
+          label: z.string(),
+        }),
+      ),
       header: z.object({
         title: z.string(),
         highlight: z.string(),
+        description: z.string(),
       }),
     }),
     gallery: z.object({
@@ -91,6 +120,25 @@ const config = defineCollection({
         subtitle: z.string(),
       }),
       emptyState: z.string(),
+    }),
+    stories: z.object({
+      page: z.object({
+        title: z.string(),
+        description: z.string(),
+      }),
+      header: z.object({
+        title: z.string(),
+        highlight: z.string(),
+        description: z.string(),
+      }),
+      emptyState: z.string(),
+    }),
+    cta: z.object({
+      title: z.string(),
+      description: z.string(),
+      buttonLabel: z.string(),
+      buttonHref: z.string(),
+      buttonTarget: z.string().optional(),
     }),
     notFound: z.object({
       title: z.string(),

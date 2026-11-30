@@ -31,23 +31,37 @@ nav:
       href: '/gallery'
     - label: 'Pesan'
       href: '/messages'
+    - label: 'Cerita'
+      href: '/stories'
 
 index:
   pageTitle: 'Dashboard Kelas'
-  cards:
-    - title: 'Galeri Kelas'
-      description: 'Dokumentasi & memori kelas.'
-      href: '/gallery'
-      cta: 'Buka Galeri'
-    - title: 'Pesan Anonim'
-      description: 'Kirim pesan rahasia.'
-      href: '/messages'
-      cta: 'Kirim Pesan'
+  gallery:
+    section:
+      title: 'Galeri'
+      subtitle: 'Momen seru kelas kita.'
+    limit: 3
+    seeMoreLabel: 'Lihat Semua Foto'
+    seeMoreHref: '/gallery'
+  members:
+    limit: 5
+    seeMoreLabel: 'Baca Semua Cerita'
+    seeMoreHref: '/stories'
 
 messages:
+  turnstile:
+    enabled: false
+  responses:
+    empty: 'Pesan masih kosong nih.'
+    tooLong: 'Kebanyakan. Maksimal {max} karakter.'
+    verifyFailed: 'Verifikasi gagal. Coba lagi ya.'
+    dbDown: 'Yah, server belum nyambung ke database.'
+    saveFailed: 'Gagal nyimpen pesan. Coba lagi nanti deh.'
+    success: 'Berhasil dikirim! Rahasiamu aman di sini.'
+    fetchFailed: 'Oops! Pesannya lagi nyangkut. Coba muat ulang beberapa saat lagi ya'
   page:
     title: 'Pesan Anonim'
-    description: 'Kirim pesan rahasia tanpa identitas'
+    description: 'Kirim pesan rahasia tanpa identitas.'
   header:
     title: 'Pesan'
     highlight: ' Anonim'
@@ -58,12 +72,19 @@ messages:
     maxLength: 500
     submitLabel: 'Kirim'
     sendingText: 'Bentar, ini lagi mengirim...'
-    emptyState: 'Belum ada pesan yang nongol. Mulai duluan yuk!'
+    emptyState: 'Belum ada pesan nih. Yuk, jadi yang pertama!'
 
 about:
   page:
     title: 'Tentang Kelas'
     description: 'Kenalan sama kelas kita yuk!'
+  stats:
+    - value: '30'
+      label: 'murid'
+    - value: '1'
+      label: 'wali kelas'
+    - value: '3'
+      label: 'tahun belajar'
   header:
     title: 'Tentang'
     highlight: ' Kelas'
@@ -72,18 +93,34 @@ about:
 gallery:
   page:
     title: 'Galeri'
-    description: 'Dokumentasi & memori kelas'
+    description: 'Dokumentasi & memori kelas.'
   header:
     title: 'Galeri'
     highlight: ' Kelas'
-    description: 'Dokumentasi kelas.'
-  emptyState: 'Belum ada foto nih'
+    description: 'Momen seru kelas kita.'
+  emptyState: 'Belum ada foto nih. Yuk, upload yang pertama!'
 
 members:
   section:
     title: 'Cerita'
     subtitle: 'Sedikit cerita dari anggota kelas'
-  emptyState: 'Masih sepi nih. Yuk, jadi yang pertama cerita!'
+  emptyState: 'Belum ada cerita nih. Yuk, jadi yang pertama!'
+
+stories:
+  page:
+    title: 'Semua Cerita'
+    description: 'Kumpulan cerita dari anggota kelas.'
+  header:
+    title: 'Cerita'
+    highlight: ' Kelas'
+    description: 'Baca semua cerita dari anggota kelas kita.'
+  emptyState: 'Belum ada cerita nih. Yuk, jadi yang pertama!'
+
+cta:
+  title: 'Yuk, kirim pesan rahasia'
+  description: 'Punya cerita atau punya pertanyaan buat kami? Kirim aja, identitasmu aman kok.'
+  buttonLabel: 'Kirim Pesan'
+  buttonHref: '/messages'
 
 notFound:
   title: '404'
