@@ -2,7 +2,7 @@
   "name": "classite",
   "type": "module",
   "version": "0.0.1",
-  "packageManager": "pnpm@12.9.1",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=22.12.0"
   },
