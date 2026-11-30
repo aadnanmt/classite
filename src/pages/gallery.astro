@@ -18,7 +18,7 @@ const entries = await getByDateDesc('gallery')
 <MainLayout title={page.title} description={page.description}>
   <PageHeader title={header.title} highlight={header.highlight} description={header.description} />
 
-  <section id="galeri" class="mx-auto max-w-5xl pb-16">
+  <section class="mx-auto max-w-5xl pb-16">
     {
       entries.length > 0 ? (
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
