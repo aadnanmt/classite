@@ -1,37 +1,61 @@
 ---
 import MemberCard from './MemberCard.astro'
+import BrutalBtn from './BrutalBtn.astro'
 import { getConfig } from '../../lib/content.js'
 
 interface Props {
   entries: Array<{ data: { quote: string; name: string; role: string; image?: string } }>
+  limit?: number
+  seeMoreLabel?: string
+  seeMoreHref?: string
 }
 
-const { entries } = Astro.props
+const { entries, limit, seeMoreLabel, seeMoreHref } = Astro.props
 const config = await getConfig()
 const members = config.members
+
+const shown = typeof limit === 'number' ? entries.slice(0, limit) : entries
+
+// collage layout (pattern from angie Reviews), cycles per card
+const cardClasses = [
+  'rotate-2 -translate-y-6',
+  '-rotate-2 -translate-x-6 z-4',
+  'rotate-2 translate-x-4 z-4',
+  '-rotate-2 translate-y-6 md:translate-y-11',
+]
 ---
 
 <section class="py-16">
-  <div class="container mx-auto max-w-5xl px-4">
+  <div class="mx-auto max-w-4xl overflow-hidden px-10 pb-20">
     <header class="mb-12 text-center">
-      <h2 class="text-6xl leading-none font-black tracking-tight md:text-8xl">
+      <h2 class="text-4xl leading-none font-black tracking-tight md:text-5xl">
         {members.section.title}
       </h2>
       <p class="mx-auto mt-4 max-w-xl text-lg text-gray-700">{members.section.subtitle}</p>
     </header>
 
     {
-      entries.length > 0 ? (
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {entries.map((entry) => (
-            <MemberCard
-              quote={entry.data.quote}
-              name={entry.data.name}
-              role={entry.data.role}
-              image={entry.data.image}
-            />
-          ))}
-        </div>
+      shown.length > 0 ? (
+        <>
+          <div class="grid grid-cols-1 gap-8 py-12 md:grid-cols-2 md:py-20">
+            {shown.map((entry, i) => (
+              <MemberCard
+                class={cardClasses[i % cardClasses.length]}
+                quote={entry.data.quote}
+                name={entry.data.name}
+                role={entry.data.role}
+                image={entry.data.image}
+              />
+            ))}
+          </div>
+          {seeMoreHref && (
+            <div class="text-center">
+              <BrutalBtn href={seeMoreHref} variant="ghost">
+                {seeMoreLabel}
+              </BrutalBtn>
+            </div>
+          )}
+        </>
       ) : (
         <p class="py-12 text-center text-gray-500">{members.emptyState}</p>
       )

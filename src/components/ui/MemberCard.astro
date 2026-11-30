@@ -6,12 +6,15 @@ interface Props {
   name: string
   role: string
   image?: string
+  class?: string
 }
 
-const { quote, name, role, image } = Astro.props
+const { quote, name, role, image, class: className } = Astro.props
 ---
 
-<article class="shadow-brutal-md group relative border-4 border-black bg-white p-6">
+<article
+  class:list={['shadow-brutal-md group relative border-4 border-black bg-white p-6', className]}
+>
   <blockquote class="relative mb-4 text-lg leading-relaxed text-gray-700">
     <span class="text-accent absolute -top-3 -left-3 text-4xl opacity-50">"</span>
     <p class="relative z-10">{esc(quote)}</p>
