@@ -22,7 +22,7 @@ const { title, description, href, target } = Astro.props
       <slot />
     </a>
   ) : (
-    <div class="brutal-card cursor-default">
+    <div class="shadow-brutal-md brutal-card cursor-default">
       <h2 class="mb-2 text-xl font-bold">{title}</h2>
       {description && <p class="mb-4 text-sm text-gray-700">{description}</p>}
       <slot />
