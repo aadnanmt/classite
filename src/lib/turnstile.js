@@ -3,11 +3,24 @@
 
 import { getSecret } from 'astro:env/server'
 
-// secret fetch at module load (runtime server only).
+// secret fetch lazily on first verifyTurnstile call (runtime server only).
 // why: getSecret() read from Astro server env (wrangler secrets / .env / .dev.vars),
 // NOT from process.env (empty shim on Workers) or import.meta.env (client bundle).
+// lazy: freezing secret at module load poison whole isolate when
+// module is evaluate before env injection (build/prerender path).
 // see: https://docs.astro.build/en/guides/environment-variables/#retrieving-secrets-dynamically
-const secret = getSecret('TURNSTILE_SECRET')
+/** @type {string | undefined} */
+let cachedSecret
+/** @type {boolean} */
+let secretLoaded = false
+
+function loadSecret() {
+  if (!secretLoaded) {
+    cachedSecret = getSecret('TURNSTILE_SECRET')
+    secretLoaded = true
+  }
+  return cachedSecret
+}
 
 /**
  * @param {string} token
@@ -15,6 +28,7 @@ const secret = getSecret('TURNSTILE_SECRET')
  */
 export const verifyTurnstile = async (token) => {
   if (!token) return { ok: false, reason: 'missing' }
+  const secret = loadSecret()
   if (!secret) return { ok: false, reason: 'secret' }
 
   try {
