@@ -17,13 +17,13 @@ const { title, description, href, target } = Astro.props
       rel={target === '_blank' ? 'noopener noreferrer' : undefined}
       class="brutal-card-hover"
     >
-      <h3 class="mb-2 text-xl font-bold">{title}</h3>
+      <h2 class="mb-2 text-xl font-bold">{title}</h2>
       {description && <p class="mb-4 text-sm text-gray-700">{description}</p>}
       <slot />
     </a>
   ) : (
     <div class="brutal-card cursor-default">
-      <h3 class="mb-2 text-xl font-bold">{title}</h3>
+      <h2 class="mb-2 text-xl font-bold">{title}</h2>
       {description && <p class="mb-4 text-sm text-gray-700">{description}</p>}
       <slot />
     </div>
