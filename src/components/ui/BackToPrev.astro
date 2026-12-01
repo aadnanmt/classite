@@ -10,10 +10,7 @@ const href = initialHref ?? '/'
 const { site } = await getConfig()
 ---
 
-<a
-  href={href}
-  class="shadow-brutal-sm hover:shadow-brutal-md inline-flex w-fit flex-nowrap items-center gap-2 border-3 border-black bg-white px-4 py-2 text-sm font-bold transition-all hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
->
+<a href={href} class="nav-chip inline-flex">
   <svg
     class="size-4 shrink-0 fill-none stroke-current stroke-2"
     viewBox="0 0 24 24"

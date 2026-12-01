@@ -4,11 +4,7 @@ import { getConfig } from '../../lib/content.js'
 const { site } = await getConfig()
 ---
 
-<button
-  id="back-to-top"
-  class="shadow-brutal-sm hover:shadow-brutal-md hidden w-fit flex-nowrap items-center gap-2 border-3 border-black bg-white px-4 py-2 text-sm font-bold transition-all hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
-  aria-label={site.backToTop}
->
+<button id="back-to-top" class="nav-chip hidden" aria-label={site.backToTop}>
   <svg
     class="size-4 shrink-0 rotate-90 fill-none stroke-current stroke-2"
     viewBox="0 0 24 24"

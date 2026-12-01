@@ -77,12 +77,8 @@
   }
 }
 
-@utility brutal-card {
-  @apply block border-4 border-black bg-white p-6 transition-all duration-200 hover:-translate-y-1;
-}
-
-@utility brutal-card-hover {
-  @apply brutal-card hover:shadow-brutal-sm;
+@utility nav-chip {
+  @apply shadow-brutal-sm hover:shadow-brutal-md w-fit flex-nowrap items-center gap-2 border-3 border-black bg-white px-4 py-2 text-sm font-bold transition-all hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
 }
 
 @utility brutal-btn {
