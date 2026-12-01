@@ -1,6 +1,6 @@
 site:
   name: 'FIBER OPTIC'
-  description: 'Ruang Kelas Teknik Komputer & Jaringan FOURFO'
+  description: 'Ruang Kelas Teknik Komputer & Jaringan'
   repoUrl: 'https://github.com/aadnanmt/classite'
   igUrl: 'https://www.instagram.com/fibreeoptic_gankk/'
   ogImage: 'https://cdn.nanoolabs.dev/labs/classite/images/events/after_carnival_edu.webp'
@@ -132,7 +132,7 @@ stories:
 
 cta:
   title: 'Yuk, kirim pesan rahasia'
-  description: 'Punya cerita atau punya pertanyaan buat kami? Kirim aja, identitasmu aman kok.'
+  description: 'Kita punya tempat untuk apresiasi dan saran dari kalian lhoo? Kirim aja, identitasmu aman kok.'
   buttonLabel: 'Kirim Pesan'
   buttonHref: '/messages'
 
