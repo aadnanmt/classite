@@ -1,5 +1,6 @@
 ---
 import { esc } from '../../lib/ui.js'
+import { getConfig } from '../../lib/content.js'
 
 interface Props {
   quote: string
@@ -10,6 +11,14 @@ interface Props {
 }
 
 const { quote, name, role, image, class: className } = Astro.props
+const { members } = await getConfig()
+const fallback = members.fallback
+
+// empty entries show fallback copy, not blank  card
+const quoteText = quote || fallback.quote
+const nameText = name || fallback.name
+const roleText = role || fallback.role
+const initial = (nameText.trim().charAt(0) || '?').toUpperCase()
 ---
 
 <article
@@ -17,21 +26,28 @@ const { quote, name, role, image, class: className } = Astro.props
 >
   <blockquote class="relative mb-4 text-lg leading-relaxed text-gray-700">
     <span class="text-accent absolute -top-3 -left-3 text-4xl opacity-50">"</span>
-    <p class="relative z-10">{esc(quote)}</p>
+    <p class="relative z-10">{esc(quoteText)}</p>
   </blockquote>
   <div class="flex items-center gap-3">
     {
-      image && (
+      image ? (
         <img
           src={image}
-          alt={name}
+          alt={nameText}
           class="h-12 w-12 rounded-full border-2 border-black object-cover"
         />
+      ) : (
+        <span
+          class="bg-accent flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-black text-lg font-black"
+          aria-hidden="true"
+        >
+          {initial}
+        </span>
       )
     }
     <div>
-      <p class="font-bold text-gray-900">{name}</p>
-      <p class="text-sm text-gray-600">{role}</p>
+      <p class="font-bold text-gray-900">{nameText}</p>
+      <p class="text-sm text-gray-600">{roleText}</p>
     </div>
   </div>
 </article>

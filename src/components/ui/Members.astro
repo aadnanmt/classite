@@ -4,7 +4,10 @@ import BrutalBtn from './BrutalBtn.astro'
 import { getConfig } from '../../lib/content.js'
 
 interface Props {
-  entries: Array<{ data: { quote: string; name: string; role: string; image?: string } }>
+  entries: Array<{
+    id: string
+    data: { quote: string; name: string; role: string; image?: string }
+  }>
   limit?: number
   seeMoreLabel?: string
   seeMoreHref?: string
@@ -16,17 +19,20 @@ const members = config.members
 
 const shown = typeof limit === 'number' ? entries.slice(0, limit) : entries
 
-// collage layout (pattern from angie Reviews), cycles per card
-const cardClasses = [
-  'rotate-1 -translate-y-6',
-  '-rotate-1 -translate-x-6 z-4',
-  'rotate-1 translate-x-4 z-4',
-  '-rotate-1 translate-y-6 md:translate-y-11',
+// max 4 poses: rotation + one small translate, hash from slug so
+// grid looks scatter but every member keep stable pose across build
+const poses = [
+  'rotate-1 -translate-y-3',
+  '-rotate-1 -translate-x-3 z-2',
+  'rotate-1 translate-x-2 z-2',
+  '-rotate-1 translate-y-2 md:translate-y-7',
 ]
+const poseFor = (id: string) =>
+  poses[[...id].reduce((h, c) => (h * 29 + c.charCodeAt(0)) % 997, 7) % poses.length]
 ---
 
 <section class="py-16">
-  <div class="mx-auto max-w-4xl overflow-hidden px-10 pb-20">
+  <div class="container mx-auto max-w-5xl px-4">
     <header class="mb-12 text-center">
       <h2 class="text-4xl leading-none font-black tracking-tight md:text-5xl">
         {members.section.title}
@@ -37,10 +43,10 @@ const cardClasses = [
     {
       shown.length > 0 ? (
         <>
-          <div class="grid grid-cols-1 gap-8 py-12 md:grid-cols-2 md:py-20">
-            {shown.map((entry, i) => (
+          <div class="grid grid-cols-1 gap-8 py-12 md:grid-cols-2">
+            {shown.map((entry) => (
               <MemberCard
-                class={cardClasses[i % cardClasses.length]}
+                class={poseFor(entry.id)}
                 quote={entry.data.quote}
                 name={entry.data.name}
                 role={entry.data.role}
@@ -48,7 +54,7 @@ const cardClasses = [
               />
             ))}
           </div>
-          {seeMoreHref && (
+          {seeMoreLabel && seeMoreHref && (
             <div class="text-center">
               <BrutalBtn href={seeMoreHref} variant="ghost">
                 {seeMoreLabel}

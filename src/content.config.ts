@@ -15,6 +15,8 @@ const config = defineCollection({
         enabled: z.boolean(),
         text: z.string(),
       }),
+      backToTop: z.string(),
+      backToPrev: z.string(),
     }),
     hero: z.object({
       title: z.string(),
@@ -117,6 +119,12 @@ const config = defineCollection({
         description: z.string(),
       }),
       emptyState: z.string(),
+      fallback: z.object({
+        title: z.string(),
+        caption: z.string(),
+        image: z.string(),
+        date: z.string(),
+      }),
     }),
     members: z.object({
       section: z.object({
@@ -124,6 +132,11 @@ const config = defineCollection({
         subtitle: z.string(),
       }),
       emptyState: z.string(),
+      fallback: z.object({
+        quote: z.string(),
+        name: z.string(),
+        role: z.string(),
+      }),
     }),
     stories: z.object({
       page: z.object({

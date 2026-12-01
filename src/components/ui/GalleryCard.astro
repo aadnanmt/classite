@@ -1,4 +1,6 @@
 ---
+import { getConfig } from '../../lib/content.js'
+
 interface Props {
   title: string
   caption?: string
@@ -7,17 +9,32 @@ interface Props {
 }
 
 const { title, caption, image, date } = Astro.props
+const { gallery } = await getConfig()
+const fallback = gallery.fallback
+
+// empty entries show fallback copy, not blank card
+const titleText = title || fallback.title
+const captionText = caption || fallback.caption
+const dateText = date || fallback.date
 ---
 
 <article class="shadow-brutal-md border-4 border-black bg-white p-6">
-  <img
-    src={image}
-    alt={title}
-    class="aspect-square w-full object-cover"
-    loading="lazy"
-    decoding="async"
-  />
-  <h2 class="mt-3 text-lg font-bold">{title}</h2>
-  {caption && <p class="mt-1 text-sm text-gray-700">{caption}</p>}
-  {date && <time class="mt-2 block text-xs font-bold">{date}</time>}
+  {
+    image ? (
+      <img
+        src={image}
+        alt={titleText}
+        class="aspect-square w-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <div class="bg-cream flex aspect-square w-full items-center justify-center border-2 border-black p-4 text-center text-sm font-bold text-gray-500">
+        {fallback.image}
+      </div>
+    )
+  }
+  <h2 class="mt-3 text-lg font-bold">{titleText}</h2>
+  <p class="mt-1 text-sm text-gray-700">{captionText}</p>
+  <time class="mt-2 block text-xs font-bold">{dateText}</time>
 </article>

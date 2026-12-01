@@ -7,6 +7,8 @@ site:
   notice:
     enabled: true # false = strip announcement missing
     text: 'Masih beta nihh, maklum kalau ada error atau blum perfect, yaa!'
+  backToTop: 'Ke Atas'
+  backToPrev: 'Balik'
   # siteUrl defined in astro.config.mjs (used for sitemap, canonical, robots.txt)
 
 hero:
@@ -47,7 +49,7 @@ index:
     seeMoreLabel: 'Lihat Semua Foto'
     seeMoreHref: '/gallery'
   members:
-    limit: 5
+    limit: 6
     seeMoreLabel: 'Baca Semua Cerita'
     seeMoreHref: '/stories'
 
@@ -102,12 +104,21 @@ gallery:
     highlight: ' Kelas'
     description: 'Momen seru kelas kita.'
   emptyState: 'Belum ada foto nih. Yuk, upload yang pertama!'
+  fallback:
+    title: 'Belum ada judul'
+    caption: 'Belum ada keterangan, nanti diisi ya.'
+    image: 'Fotonya belum ada nih.'
+    date: 'Tanggalnya belum diisi nih.'
 
 members:
   section:
     title: 'Cerita'
     subtitle: 'Sedikit cerita dari anggota kelas'
   emptyState: 'Belum ada cerita nih. Yuk, jadi yang pertama!'
+  fallback:
+    quote: 'Belum ada cerita nih. Santai aja, nanti juga keisi.'
+    name: 'Anonim'
+    role: 'Anggota'
 
 stories:
   page:

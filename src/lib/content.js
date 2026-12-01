@@ -23,6 +23,8 @@ export const getConfig = async () => {
           repoUrl: '',
           igUrl: '',
           notice: { enabled: false, text: '' },
+          backToTop: 'Ke Atas',
+          backToPrev: 'Kembali',
         },
         hero: {
           title: '',
@@ -76,8 +78,13 @@ export const getConfig = async () => {
           page: { title: '', description: '' },
           header: { title: '', highlight: '', description: '' },
           emptyState: '',
+          fallback: { title: '', caption: '', image: '', date: '' },
         },
-        members: { section: { title: '', subtitle: '' }, emptyState: '' },
+        members: {
+          section: { title: '', subtitle: '' },
+          emptyState: '',
+          fallback: { quote: '', name: '', role: '' },
+        },
         stories: {
           page: { title: '', description: '' },
           header: { title: '', highlight: '', description: '' },
