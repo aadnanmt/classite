@@ -11,6 +11,10 @@ const config = defineCollection({
       repoUrl: z.string(),
       igUrl: z.string(),
       ogImage: z.string(),
+      notice: z.object({
+        enabled: z.boolean(),
+        text: z.string(),
+      }),
     }),
     hero: z.object({
       title: z.string(),

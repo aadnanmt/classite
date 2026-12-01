@@ -17,7 +17,13 @@ export const getConfig = async () => {
     if (!entry) {
       // fallback for DX: avoid hard failure during dev if config not configured
       return {
-        site: { name: '', description: '', repoUrl: '', igUrl: '' },
+        site: {
+          name: '',
+          description: '',
+          repoUrl: '',
+          igUrl: '',
+          notice: { enabled: false, text: '' },
+        },
         hero: {
           title: '',
           highlight: '',

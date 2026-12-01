@@ -4,6 +4,9 @@ site:
   repoUrl: 'https://github.com/aadnanmt/classite'
   igUrl: 'https://www.instagram.com/fibreeoptic_gankk/'
   ogImage: 'https://cdn.nanoolabs.dev/labs/classite/images/events/after_carnival_edu.webp'
+  notice:
+    enabled: true # false = strip announcement missing
+    text: 'Masih beta nihh, maklum kalau ada error atau blum perfect, yaa!'
   # siteUrl defined in astro.config.mjs (used for sitemap, canonical, robots.txt)
 
 hero:
