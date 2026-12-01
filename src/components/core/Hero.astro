@@ -28,10 +28,10 @@ const {
 ---
 
 <section class={`pb-20 relative ${className || ''}`}>
-  <div class="container mx-auto max-w-5xl px-4 pt-16 md:pt-24">
-    <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-[64%_36%] md:gap-1">
+  <div class="container mx-auto px-4 pt-16 md:pt-24">
+    <div class="grid grid-cols-1 items-center gap-6 md:grid-cols-[53%_47%] md:gap-1">
       <div class="text-left md:pr-10">
-        <h1 class="text-6xl leading-none font-black tracking-tight md:text-8xl">
+        <h1 class="text-5xl leading-none font-black tracking-tight md:text-6xl">
           <span>{title}</span>
           {highlight && <span class="highlight-grow">{highlight}</span>}
         </h1>
@@ -55,7 +55,7 @@ const {
       </div>
       {
         image ? (
-          <div class="relative h-77.5 w-full md:h-77.5">
+          <div class="h-66.6 relative w-full md:h-77.5">
             <img
               src={image}
               alt={imageAlt || title}
