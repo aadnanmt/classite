@@ -3,6 +3,7 @@ import { getByDateDesc, formatDate } from '../lib/content.js'
 import GalleryCard from '../components/ui/GalleryCard.astro'
 import MainLayout from '../layouts/MainLayout.astro'
 import PageHeader from '../components/core/PageHeader.astro'
+import BackToPrev from '../components/ui/BackToPrev.astro'
 import { getConfig } from '../lib/content.js'
 
 export const prerender = true
@@ -16,6 +17,7 @@ const entries = await getByDateDesc('gallery')
 ---
 
 <MainLayout title={page.title} description={page.description}>
+  <BackToPrev href="/" />
   <PageHeader title={header.title} highlight={header.highlight} description={header.description} />
 
   <section class="mx-auto max-w-5xl pb-16">

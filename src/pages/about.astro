@@ -3,6 +3,8 @@ import { getSingleton } from '../lib/content.js'
 import { getConfig } from '../lib/content.js'
 import MainLayout from '../layouts/MainLayout.astro'
 import PageHeader from '../components/core/PageHeader.astro'
+import ClassStats from '../components/ui/ClassStats.astro'
+import BackToPrev from '../components/ui/BackToPrev.astro'
 
 export const prerender = true
 
@@ -14,9 +16,11 @@ const {
 const config = await getConfig()
 const page = config.about.page
 const header = config.about.header
+const stats = config.about.stats
 ---
 
 <MainLayout title={page.title} description={page.description}>
+  <BackToPrev href="/" />
   <PageHeader title={header.title} highlight={header.highlight} description={header.description} />
   {
     heroImage && (
@@ -27,6 +31,8 @@ const header = config.about.header
       />
     )
   }
+  <ClassStats stats={stats} />
+
   <article class="prose prose-base mx-auto mt-8 max-w-3xl">
     <Content />
   </article>

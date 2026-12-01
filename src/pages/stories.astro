@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content'
+import MainLayout from '../layouts/MainLayout.astro'
+import Members from '../components/ui/Members.astro'
+import { getConfig } from '../lib/content.js'
+import BackToPrev from '../components/ui/BackToPrev.astro'
+
+export const prerender = true
+
+const config = await getConfig()
+const page = config.stories.page
+const entries = await getCollection('members')
+---
+
+<MainLayout title={page.title} description={page.description}>
+  <BackToPrev href="/" />
+  <Members entries={entries} />
+</MainLayout>
