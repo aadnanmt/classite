@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant hover (&:hover);
+
 @plugin '@tailwindcss/typography';
 
 @theme {
