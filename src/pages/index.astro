@@ -1,14 +1,21 @@
 ---
 import { getCollection } from 'astro:content'
-import { getConfig } from '../lib/content.js'
+import { getConfig, getByDateDesc, formatDate } from '../lib/content.js'
 import MainLayout from '../layouts/MainLayout.astro'
 import Hero from '../components/core/Hero.astro'
-import BrutalCard from '../components/ui/BrutalCard.astro'
+import BrutalBtn from '../components/ui/BrutalBtn.astro'
+import GalleryCard from '../components/ui/GalleryCard.astro'
 import Members from '../components/ui/Members.astro'
+import CallToAction from '../components/ui/CallToAction.astro'
 
 export const prerender = true
 
-const [config, members] = await Promise.all([getConfig(), getCollection('members')])
+const [config, galleryEntries, members] = await Promise.all([
+  getConfig(),
+  getByDateDesc('gallery'),
+  getCollection('members'),
+])
+const galleryPreview = galleryEntries.slice(0, config.index.gallery.limit)
 ---
 
 <MainLayout title={config.index.pageTitle} description={config.site.description}>
@@ -23,21 +30,50 @@ const [config, members] = await Promise.all([getConfig(), getCollection('members
     secondaryCta={config.hero.secondaryCta}
   />
 
-  <section class="pb-16">
-    <div class="container mx-auto max-w-5xl px-4">
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {
-          config.index.cards.map(
-            (card: { title: string; description: string; href: string; cta: string }) => (
-              <BrutalCard title={card.title} description={card.description} href={card.href}>
-                <span class="underline-grow font-bold">{card.cta}</span>
-              </BrutalCard>
-            ),
-          )
-        }
-      </div>
-    </div>
-  </section>
+  {
+    galleryPreview.length > 0 && (
+      <section class="py-16">
+        <div class="container mx-auto max-w-5xl px-4">
+          <header class="mb-12 text-center">
+            <h2 class="text-4xl leading-none font-black tracking-tight md:text-5xl">
+              {config.index.gallery.section.title}
+            </h2>
+            <p class="mx-auto mt-4 max-w-xl text-lg text-gray-700">
+              {config.index.gallery.section.subtitle}
+            </p>
+          </header>
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {galleryPreview.map((entry) => (
+              <GalleryCard
+                title={entry.data.title}
+                caption={entry.data.caption}
+                image={entry.data.image}
+                date={entry.data.date ? formatDate(entry.data.date) : undefined}
+              />
+            ))}
+          </div>
+          <div class="mt-8 text-center">
+            <BrutalBtn href={config.index.gallery.seeMoreHref} variant="ghost">
+              {config.index.gallery.seeMoreLabel}
+            </BrutalBtn>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
-  <Members entries={members} />
+  <Members
+    entries={members}
+    limit={config.index.members.limit}
+    seeMoreLabel={config.index.members.seeMoreLabel}
+    seeMoreHref={config.index.members.seeMoreHref}
+  />
+
+  <CallToAction
+    title={config.cta.title}
+    description={config.cta.description}
+    buttonLabel={config.cta.buttonLabel}
+    buttonHref={config.cta.buttonHref}
+    buttonTarget={config.cta.buttonTarget}
+  />
 </MainLayout>
