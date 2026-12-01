@@ -16,7 +16,6 @@ const { navLinks, siteName } = Astro.props as Props
 
     <nav
       class="bg-cream absolute inset-x-0 top-16 flex hidden flex-col items-center justify-center border-b-3 border-black px-4 py-4 group-[.menu-open]:z-50 group-[.menu-open]:flex sm:inset-auto sm:top-1/2 sm:left-1/2 sm:flex sm:-translate-x-1/2 sm:-translate-y-1/2 sm:border-0 sm:bg-transparent sm:py-0"
-      id="nav-links"
       aria-label="Main"
     >
       <ul
@@ -40,7 +39,6 @@ const { navLinks, siteName } = Astro.props as Props
         aria-expanded="false"
         aria-haspopup="menu"
         class="group relative h-7 w-7 sm:hidden"
-        id="toggle-nav"
         type="button"
       >
         <span class="sr-only">Open main menu</span>
