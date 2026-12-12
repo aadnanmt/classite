@@ -23,8 +23,9 @@ export const renderMessageArticle = (row) => {
   // inline fmt(): format SQLite datetime to WIB
   /** @param {unknown} ts */
   const fmtDate = (ts) => {
-    const iso = `${String(ts).replace(' ', 'T')}Z`
-    return new Date(iso).toLocaleString('id-ID', {
+    const date = new Date(String(ts))
+    if (isNaN(date.getTime())) return ''
+    return date.toLocaleString('id-ID', {
       timeZone: 'Asia/Jakarta',
       dateStyle: 'short',
       timeStyle: 'short',
