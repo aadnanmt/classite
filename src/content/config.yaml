@@ -3,7 +3,7 @@ site:
   description: 'Ruang Kelas Teknik Komputer & Jaringan'
   repoUrl: 'https://github.com/aadnanmt/classite'
   igUrl: 'https://www.instagram.com/fibreeoptic_gankk/'
-  ogImage: 'https://cdn.nanoolabs.dev/labs/classite/images/events/after_carnival_edu.webp'
+  ogImage: 'https://cdn.bynan.dev/v1/classite/images/events/after_carnival_edu.webp'
   notice:
     enabled: true # false = strip announcement missing
     text: 'Masih beta nihh, maklum kalau ada error atau blum perfect, yaa!'
@@ -15,7 +15,7 @@ hero:
   title: 'FIBER'
   highlight: ' OPTIC'
   description: 'Ruang Kelas Teknik Komputer & Jaringan'
-  image: 'https://cdn.nanoolabs.dev/labs/classite/images/events/after_carnival_edu.webp'
+  image: 'https://cdn.bynan.dev/v1/classite/images/events/after_carnival_edu.webp'
   imageAlt: 'FIBER OPTIC'
   placeholder: 'Gambarnya belum ada nih.'
   primaryCta:

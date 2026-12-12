@@ -1,7 +1,7 @@
 ---
 title: 'Tentang Kelas'
 description: 'Ruang Kelas Teknik Komputer'
-heroImage: 'https://cdn.nanoolabs.dev/labs/classite/images/events/after_carnival_edu.webp'
+heroImage: 'https://cdn.bynan.dev/v1/classite/images/events/after_carnival_edu.webp'
 heroAlt: 'After Carnival Education 2026'
 ---
 
