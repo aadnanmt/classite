@@ -21,7 +21,10 @@ const { siteName, repoUrl, igUrl } = Astro.props as Props
       </a>
     </div>
     <div class="text-center">
-      <p class="text-sm font-medium">Copyright &copy; 2026 {siteName}. All rights reserved.</p>
+      <p class="text-sm font-medium">
+        Copyright &copy; {new Date().getFullYear()}
+        {siteName}. All rights reserved.
+      </p>
       <p class="mt-1 font-mono text-xs text-gray-700">{__COMMIT__}</p>
     </div>
     <div class="flex justify-center gap-5 md:justify-end">
