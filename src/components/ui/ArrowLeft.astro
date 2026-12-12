@@ -1,0 +1,17 @@
+---
+interface Props {
+  rotate?: boolean
+}
+const { rotate = false } = Astro.props
+---
+
+<svg
+  class:list={['size-4 shrink-0 fill-none stroke-current stroke-2', rotate && 'rotate-90']}
+  viewBox="0 0 24 24"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d="m12 19-7-7 7-7"></path>
+  <path d="M19 12H5"></path>
+</svg>
