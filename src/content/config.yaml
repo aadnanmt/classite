@@ -94,6 +94,11 @@ about:
     title: 'Tentang'
     highlight: ' Kelas'
     description: 'Kenalan sama ruang kelas kita yuk!'
+  fallback:
+    title: 'Belum ada judul'
+    description: 'Belum ada deskripsi, nanti diisi ya.'
+    heroImage: ''
+    heroAlt: ''
 
 gallery:
   page:

@@ -6,12 +6,13 @@ let configPromise = null
 
 /**
  * get singleton config (e.g. config.yaml)
- * cached after first call
+ * cached after first call (skip in dev so hot-reload works)
  * @returns {Promise<any>}
  */
 export const getConfig = async () => {
-  if (configPromise) return configPromise
-  configPromise = (async () => {
+  const isDev = import.meta.env.DEV
+  if (!isDev && configPromise) return configPromise
+  const promise = (async () => {
     const entries = await getCollection('config')
     const entry = entries[0]
     if (!entry) {
@@ -73,6 +74,7 @@ export const getConfig = async () => {
           page: { title: '', description: '' },
           stats: [],
           header: { title: '', highlight: '', description: '' },
+          fallback: { title: '', description: '', heroImage: '', heroAlt: '' },
         },
         gallery: {
           page: { title: '', description: '' },
@@ -102,7 +104,8 @@ export const getConfig = async () => {
     }
     return entry.data
   })()
-  return configPromise
+  if (!isDev) configPromise = promise
+  return promise
 }
 
 /**
@@ -116,8 +119,15 @@ export const getSingleton = async (collection) => {
   if (!entry) {
     // fallback for DX:
     // avoid hard failure during dev if content not configure
+    const config = await getConfig()
+    const fb = config.about?.fallback ?? { title: '', description: '', heroImage: '', heroAlt: '' }
     return {
-      data: { title: 'Bentar, belum diseting apa apa nih', description: 'Isi koleksimu dulu yuk!' },
+      data: {
+        title: fb.title,
+        description: fb.description,
+        heroImage: fb.heroImage,
+        heroAlt: fb.heroAlt,
+      },
       Content: '<p class="text-center py-8">Kontennya belum siap tampil, nih</p>',
     }
   }

@@ -107,6 +107,12 @@ const config = defineCollection({
         highlight: z.string(),
         description: z.string(),
       }),
+      fallback: z.object({
+        title: z.string(),
+        description: z.string(),
+        heroImage: z.string(),
+        heroAlt: z.string(),
+      }),
     }),
     gallery: z.object({
       page: z.object({
