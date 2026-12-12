@@ -19,7 +19,9 @@ import { getSecret } from 'astro:env/server'
  * }} PipeResult
  */
 
-const TIMEOUT_MS = 5000
+const TIMEOUT_MS = 10000
+const RETRY_DELAY_MS = 500
+const RETRYABLE_WHY = new Set(['http', 'db'])
 
 /** @returns {{ base: string; token: string } | null} */
 function getCredentials() {
@@ -35,7 +37,7 @@ function getCredentials() {
 }
 
 /**
- * exec SQL via Turso /v2/pipeline
+ * exec SQL via Turso /v2/pipeline with one retry on transient errors
  * @param {string} sql
  * @param {Cell[]} [args]
  * @returns {Promise<PipeResult>}
@@ -44,41 +46,58 @@ export const pipeline = async (sql, args = []) => {
   const creds = getCredentials()
   if (!creds) return { ok: false, why: 'creds' }
 
-  try {
-    const res = await fetch(`${creds.base}/v2/pipeline`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${creds.token}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        requests: [
-          { type: 'execute', stmt: args.length > 0 ? { sql, args } : { sql } },
-          { type: 'close' },
-        ],
-      }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    })
+  let attempt = 0
+  while (true) {
+    try {
+      const res = await fetch(`${creds.base}/v2/pipeline`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${creds.token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          requests: [
+            { type: 'execute', stmt: args.length > 0 ? { sql, args } : { sql } },
+            { type: 'close' },
+          ],
+        }),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      })
 
-    const data = await res.json().catch(() => null)
-    const first = data?.results?.[0]
+      const data = await res.json().catch(() => null)
+      const first = data?.results?.[0]
 
-    // HTTP error (network, 5xx, etc )
-    if (!res.ok) {
-      console.error('[turso] http error:', res.status, data)
-      return { ok: false, why: 'http', detail: { status: res.status, body: data } }
+      // HTTP error (network, 5xx, etc)
+      if (!res.ok) {
+        console.error('[turso] http error:', res.status, data)
+        /** @type {PipeResult} */
+        const result = { ok: false, why: 'http', detail: { status: res.status, body: data } }
+        if (attempt === 0 && RETRYABLE_WHY.has('http')) {
+          attempt++
+          await new Promise((r) => setTimeout(r, RETRY_DELAY_MS))
+          continue
+        }
+        return result
+      }
+
+      // protocol error: 200 but turso return error in results[0] — NOT retryable
+      if (first?.type !== 'ok') {
+        console.error('[turso] protocol error:', first?.response)
+        return { ok: false, why: 'protocol', detail: first?.response }
+      }
+
+      // success - rows is Cell[][]
+      return { ok: true, rows: first?.response?.result?.rows ?? [] }
+    } catch (e) {
+      console.error('[turso] fetch failed:', e)
+      /** @type {PipeResult} */
+      const result = { ok: false, why: 'db', detail: String(e) }
+      if (attempt === 0 && RETRYABLE_WHY.has('db')) {
+        attempt++
+        await new Promise((r) => setTimeout(r, RETRY_DELAY_MS))
+        continue
+      }
+      return result
     }
-
-    // protocol error: 200 but turso return error in results[0]
-    if (first?.type !== 'ok') {
-      console.error('[turso] protocol error:', first?.response)
-      return { ok: false, why: 'protocol', detail: first?.response }
-    }
-
-    // success - rows is Cell[][]
-    return { ok: true, rows: first?.response?.result?.rows ?? [] }
-  } catch (e) {
-    console.error('[turso] fetch failed:', e)
-    return { ok: false, why: 'db', detail: String(e) }
   }
 }
