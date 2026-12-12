@@ -5,7 +5,7 @@
  * @param {unknown} s
  * @returns {string}
  */
-export const esc = (s) => String(s).replace(/[&<>"'`=\s]/g, (c) => `&#${c.charCodeAt(0)};`)
+export const esc = (s) => String(s).replace(/[&<>"'\/]/g, (c) => `&#${c.charCodeAt(0)};`)
 
 /**
  * render message article (use by GET /api/messages)
