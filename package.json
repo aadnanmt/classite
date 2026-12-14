@@ -15,9 +15,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "prepare": "husky",
-    "format": "prettier --cache --write .",
-    "format:check": "prettier --check .",
-    "format:changed": "git diff --name-only --diff-filter=d HEAD -z | xargs -0 -r prettier --cache --write --ignore-unknown",
+    "format": "biome check --write .",
+    "format:check": "biome check .",
+    "format:changed": "git diff --name-only --diff-filter=d HEAD -z | xargs -0 -r biome check --write --no-errors-on-unmatched",
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:css:fix": "stylelint \"src/**/*.css\" --fix"
   },
@@ -30,19 +30,17 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@astrojs/sitemap": "^3.7.3",
+    "@biomejs/biome": "^2.6.11",
     "@tailwindcss/typography": "^0.5.20",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
-    "prettier": "^3.8.2",
-    "prettier-plugin-astro": "^0.14.1",
-    "prettier-plugin-tailwindcss": "^0.7.2",
     "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0",
     "typescript": "^5.9.3",
     "zod": "^4.6.7"
   },
   "lint-staged": {
-    "*": "prettier --cache --ignore-unknown --write",
+    "*": "biome check --write --no-errors-on-unmatched",
     "*.css": "stylelint --fix"
   }
 }
