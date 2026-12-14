@@ -9,6 +9,7 @@ export const GET: APIRoute = ({ site }) => {
   const robotsTxt = `
 User-agent: *
 Allow: /
+Disallow: /admin
 Sitemap: ${new URL('sitemap-index.xml', site).href}
 `.trim()
   return new Response(robotsTxt, {
