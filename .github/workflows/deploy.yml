@@ -6,17 +6,16 @@ on:
   push:
     branches: [main]
     paths: # only when deployable output can change
-      - 'src/**'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'astro.config.mjs'
-      - 'tsconfig.json'
-      - '.node-version'
-      - '.prettierrc'
-      - '.prettierignore'
-      - 'stylelint.config.mjs'
-      - 'pnpm-workspace.yaml'
-      - '.github/workflows/**'
+      - "src/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "astro.config.mjs"
+      - "tsconfig.json"
+      - ".node-version"
+      - "biome.jsonc"
+      - "stylelint.config.mjs"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/**"
   workflow_dispatch: # manual re-run of same pipeline
 
 permissions:
