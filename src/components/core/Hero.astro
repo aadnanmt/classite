@@ -1,6 +1,6 @@
 ---
-import BrutalBtn from '../ui/BrutalBtn.astro'
 import type { Link } from '../../types'
+import BrutalBtn from '../ui/BrutalBtn.astro'
 
 interface Props {
   title: string
@@ -27,7 +27,7 @@ const {
 } = Astro.props
 ---
 
-<section class={`pb-20 relative ${className || ''}`}>
+<section class={`relative pb-20 ${className || ''}`}>
   <div class="container mx-auto px-4 pt-16 md:pt-24">
     <div class="grid grid-cols-1 items-center gap-6 md:grid-cols-[53%_47%] md:gap-1">
       <div class="text-left md:pr-10">
@@ -36,40 +36,32 @@ const {
           {highlight && <span class="highlight-grow">{highlight}</span>}
         </h1>
         {description && <p class="mt-4 max-w-xl text-lg text-gray-700">{description}</p>}
-        {
-          (primaryCta || secondaryCta) && (
-            <div class="mt-8 flex flex-row items-start justify-start gap-4">
-              {primaryCta && (
-                <BrutalBtn href={primaryCta.href} variant="primary" target={primaryCta.target}>
-                  {primaryCta.label}
-                </BrutalBtn>
-              )}
-              {secondaryCta && (
-                <BrutalBtn href={secondaryCta.href} variant="ghost" target={secondaryCta.target}>
-                  {secondaryCta.label}
-                </BrutalBtn>
-              )}
-            </div>
-          )
-        }
+        {(primaryCta || secondaryCta) && (
+          <div class="mt-8 flex flex-row items-start justify-start gap-4">
+            {primaryCta && (
+              <BrutalBtn href={primaryCta.href} variant="primary" target={primaryCta.target}>
+                {primaryCta.label}
+              </BrutalBtn>
+            )}
+            {secondaryCta && (
+              <BrutalBtn href={secondaryCta.href} variant="ghost" target={secondaryCta.target}>
+                {secondaryCta.label}
+              </BrutalBtn>
+            )}
+          </div>
+        )}
       </div>
-      {
-        image ? (
-          <div class="h-66.6 relative w-full md:h-77.5">
-            <img
-              src={image}
-              alt={imageAlt || title}
-              class="hero-image h-full w-full object-cover"
-            />
-          </div>
-        ) : (
-          <div class="hero-placeholder relative flex h-77.5 w-full items-center justify-center border-4 border-black md:h-77.5">
-            <span class="font-medium text-gray-500">
-              {imageAlt || placeholder || 'Gambarnya belum ada nih.'}
-            </span>
-          </div>
-        )
-      }
+      {image ? (
+        <div class="h-66.6 relative w-full md:h-77.5">
+          <img src={image} alt={imageAlt || title} class="h-full w-full object-cover hero-image" />
+        </div>
+      ) : (
+        <div class="relative flex h-77.5 w-full items-center justify-center border-4 border-black hero-placeholder md:h-77.5">
+          <span class="font-medium text-gray-500">
+            {imageAlt || placeholder || 'Gambarnya belum ada nih.'}
+          </span>
+        </div>
+      )}
     </div>
   </div>
 </section>

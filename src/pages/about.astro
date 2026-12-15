@@ -1,10 +1,9 @@
 ---
-import { getSingleton } from '../lib/content.js'
-import { getConfig } from '../lib/content.js'
-import MainLayout from '../layouts/MainLayout.astro'
 import PageHeader from '../components/core/PageHeader.astro'
-import ClassStats from '../components/ui/ClassStats.astro'
 import BackToPrev from '../components/ui/BackToPrev.astro'
+import ClassStats from '../components/ui/ClassStats.astro'
+import MainLayout from '../layouts/MainLayout.astro'
+import { getConfig, getSingleton } from '../lib/content.js'
 
 export const prerender = true
 
@@ -22,15 +21,13 @@ const stats = config.about.stats
 <MainLayout title={page.title} description={page.description}>
   <BackToPrev href="/" />
   <PageHeader title={header.title} highlight={header.highlight} description={header.description} />
-  {
-    heroImage && (
-      <img
-        src={heroImage}
-        alt={heroAlt || page.title}
-        class="shadow-brutal-md mx-auto mt-8 w-full max-w-3xl border-4 border-black"
-      />
-    )
-  }
+  {heroImage && (
+    <img
+      src={heroImage}
+      alt={heroAlt || page.title}
+      class="mx-auto mt-8 w-full max-w-3xl border-4 border-black shadow-brutal-md"
+    />
+  )}
   <ClassStats stats={stats} />
 
   <article class="prose prose-base mx-auto mt-8 max-w-3xl">

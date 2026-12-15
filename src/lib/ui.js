@@ -5,7 +5,7 @@
  * @param {unknown} s
  * @returns {string}
  */
-export const esc = (s) => String(s).replace(/[&<>"'\/]/g, (c) => `&#${c.charCodeAt(0)};`)
+export const esc = (s) => String(s).replace(/[&<>"'/]/g, (c) => `&#${c.charCodeAt(0)};`)
 
 /**
  * render message article (use by GET /api/messages)
@@ -24,7 +24,7 @@ export const renderMessageArticle = (row) => {
   /** @param {unknown} ts */
   const fmtDate = (ts) => {
     const date = new Date(String(ts))
-    if (isNaN(date.getTime())) return ''
+    if (Number.isNaN(date.getTime())) return ''
     return date.toLocaleString('id-ID', {
       timeZone: 'Asia/Jakarta',
       dateStyle: 'short',

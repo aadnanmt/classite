@@ -13,15 +13,23 @@ export const onRequest = defineMiddleware(async (context, next) => {
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
 
   // CSP
-  // strict but allows inline styles/scripts for Astro/Tailwind/htmx
+  // strict but allows inline styles/scripts for Astro/Tailwind/htmx.
+  // Extra sources serve the Sveltia CMS admin at /admin:
+  // unpkg = pinned JS bundle + on-demand chunks, cdn.jsdelivr.net = fonts,
+  // blob: = HEIC decoder worker + image previews, api.github.com = git backend.
+  // Sveltia CMS Additions Worker:
+  const WORKER_URL = 'https://cms-auth.bynan.dev'
   const csp = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+    "script-src 'self' 'unsafe-inline' https://unpkg.com https://challenges.cloudflare.com",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: https:",
-    "font-src 'self' data:",
-    "connect-src 'self' https://challenges.cloudflare.com",
-    'frame-src https://challenges.cloudflare.com',
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data: https://cdn.jsdelivr.net",
+    `connect-src 'self' https://unpkg.com https://api.github.com https://challenges.cloudflare.com ${WORKER_URL} wss://cms-auth.nlbs.workers.dev`,
+    'frame-src https://challenges.cloudflare.com blob:',
+    "worker-src 'self' blob:",
+    "media-src 'self' blob:",
+    "manifest-src 'self' blob:",
     "base-uri 'self'",
     "form-action 'self'",
   ].join('; ')

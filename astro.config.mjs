@@ -1,8 +1,9 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config'
-import tailwindcss from '@tailwindcss/vite'
-import sitemap from '@astrojs/sitemap'
+
 import { execSync } from 'node:child_process'
+import sitemap from '@astrojs/sitemap'
+import tailwindcss from '@tailwindcss/vite'
+import { defineConfig, fontProviders } from 'astro/config'
 
 let commitHash = 'unknown'
 try {

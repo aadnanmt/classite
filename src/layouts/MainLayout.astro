@@ -2,12 +2,12 @@
 import { Font } from 'astro:assets'
 import '../styles/global.css'
 import BaseHead from '../components/core/BaseHead.astro'
-import Navbar from '../components/core/Navbar.astro'
-import NoticeBar from '../components/ui/NoticeBar.astro'
 import Footer from '../components/core/Footer.astro'
+import Navbar from '../components/core/Navbar.astro'
 import Container from '../components/ui/Container.astro'
-import type { PageProps } from '../types'
+import NoticeBar from '../components/ui/NoticeBar.astro'
 import { getConfig } from '../lib/content.js'
+import type { PageProps } from '../types'
 
 const { title, description, ogImage, type, jsonLd, noindex } = Astro.props as PageProps
 const config = await getConfig()
@@ -32,7 +32,7 @@ const config = await getConfig()
     <!-- htmx 2.0.10 -->
     <script is:inline src="/htmx.min.js"></script>
   </head>
-  <body class="bg-cream flex min-h-screen flex-col font-sans text-black antialiased">
+  <body class="flex min-h-screen flex-col bg-cream font-sans text-black antialiased">
     <Navbar navLinks={config.nav.links} siteName={config.site.name} />
 
     {config.site.notice.enabled && <NoticeBar text={config.site.notice.text} />}

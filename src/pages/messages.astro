@@ -1,7 +1,7 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro'
 import PageHeader from '../components/core/PageHeader.astro'
 import BackToPrev from '../components/ui/BackToPrev.astro'
+import MainLayout from '../layouts/MainLayout.astro'
 import { getConfig } from '../lib/content.js'
 
 export const prerender = true
@@ -18,7 +18,7 @@ const turnstileEnabled = config.messages.turnstile.enabled
   <PageHeader title={header.title} highlight={header.highlight} description={header.description} />
 
   <section class="mx-auto max-w-xl pb-16">
-    <div class="shadow-brutal-md flex flex-col border-3 border-black bg-white">
+    <div class="flex flex-col border-3 border-black bg-white shadow-brutal-md">
       <ul
         id="message-list"
         class="max-h-64 flex-1 divide-y divide-black/15 overflow-y-auto sm:max-h-80 lg:max-h-96"
@@ -42,26 +42,25 @@ const turnstileEnabled = config.messages.turnstile.enabled
             name="message"
             rows="4"
             maxlength={form.maxLength}
-            class="focus:shadow-brutal-sm w-full border-3 border-black bg-white p-3 font-sans focus:outline-none"
+            class="w-full border-3 border-black bg-white p-3 font-sans focus:shadow-brutal-sm focus:outline-none"
             placeholder={form.placeholder}
-            required></textarea>
+            required
+          ></textarea>
         </div>
-        {
-          turnstileEnabled && (
-            <>
-              <div class="cf-turnstile" data-sitekey={import.meta.env.TURNSTILE_SITE_KEY || ''} />
-              {import.meta.env.DEV && !import.meta.env.TURNSTILE_SITE_KEY && (
-                <script is:inline>
-                  console.warn('[Turnstile] TURNSTILE_SITE_KEY not set - widget will not work')
-                </script>
-              )}
-            </>
-          )
-        }
+        {turnstileEnabled && (
+          <>
+            <div class="cf-turnstile" data-sitekey={import.meta.env.TURNSTILE_SITE_KEY || ''} />
+            {import.meta.env.DEV && !import.meta.env.TURNSTILE_SITE_KEY && (
+              <script is:inline>
+                console.warn('[Turnstile] TURNSTILE_SITE_KEY not set - widget will not work')
+              </script>
+            )}
+          </>
+        )}
         <div id="message-status" role="status" class="text-center text-sm empty:hidden"></div>
         <button
           type="submit"
-          class="bg-primary shadow-brutal-sm hover:shadow-brutal-md w-full rounded-full border-3 border-black px-6 py-3 font-bold transition-all active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+          class="w-full rounded-full border-3 border-black bg-primary px-6 py-3 font-bold shadow-brutal-sm transition-all hover:shadow-brutal-md active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
         >
           {form.submitLabel}
         </button>
@@ -76,39 +75,37 @@ const turnstileEnabled = config.messages.turnstile.enabled
     </div>
   </section>
 
-  {
-    turnstileEnabled && (
-      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" is:inline />
-    )
-  }
+  {turnstileEnabled && (
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" is:inline />
+  )}
   <script is:inline>
-    // reset textarea + Turnstile on successful submit only
-    // token single-use, must reset or next POST fails timeout-or-duplicate
-    document.body.addEventListener('messages-refresh', () => {
-      const form = document.querySelector('form[hx-post="/api/messages"]')
-      if (form instanceof HTMLFormElement) form.reset()
-      // @ts-ignore - turnstile script from cloudflare, untyped global
-      window.turnstile?.reset()
-      // auto-dismiss status toast after 5s
-      setTimeout(() => {
-        const status = document.getElementById('message-status')
-        if (status) status.innerHTML = ''
-      }, 5000)
-    })
+  // reset textarea + Turnstile on successful submit only
+  // token single-use, must reset or next POST fails timeout-or-duplicate
+  document.body.addEventListener('messages-refresh', () => {
+    const form = document.querySelector('form[hx-post="/api/messages"]')
+    if (form instanceof HTMLFormElement) form.reset()
+    // @ts-expect-error - turnstile script from cloudflare, untyped global
+    window.turnstile?.reset()
+    // auto-dismiss status toast after 5s
+    setTimeout(() => {
+      const status = document.getElementById('message-status')
+      if (status) status.innerHTML = ''
+    }, 5000)
+  })
 
-    // chat-style input: Enter submits, Shift+Enter = newline
-    const textarea = document.getElementById('message')
-    textarea?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault()
-        textarea.closest('form')?.requestSubmit()
-      }
-    })
+  // chat-style input: Enter submits, Shift+Enter = newline
+  const textarea = document.getElementById('message')
+  textarea?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault()
+      textarea.closest('form')?.requestSubmit()
+    }
+  })
 
-    // list is newest-first (ORDER BY id DESC); snap to top after htmx swaps
-    const messageList = document.getElementById('message-list')
-    messageList?.addEventListener('htmx:afterSwap', () => {
-      messageList.scrollTop = 0
-    })
+  // list is newest-first (ORDER BY id DESC); snap to top after htmx swaps
+  const messageList = document.getElementById('message-list')
+  messageList?.addEventListener('htmx:afterSwap', () => {
+    messageList.scrollTop = 0
+  })
   </script>
 </MainLayout>

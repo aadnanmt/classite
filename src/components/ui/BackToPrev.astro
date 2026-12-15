@@ -11,7 +11,7 @@ const href = initialHref ?? '/'
 const { site } = await getConfig()
 ---
 
-<a href={href} class="nav-chip inline-flex">
+<a href={href} class="inline-flex nav-chip">
   <ArrowLeft />
   {Astro.slots.has('default') ? <slot /> : site.backToPrev}
 </a>

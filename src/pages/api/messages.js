@@ -1,7 +1,7 @@
-import { pipeline } from '../../lib/turso.js'
-import { verifyTurnstile } from '../../lib/turnstile.js'
-import { renderMessageArticle, esc } from '../../lib/ui.js'
 import { getConfig } from '../../lib/content.js'
+import { verifyTurnstile } from '../../lib/turnstile.js'
+import { pipeline } from '../../lib/turso.js'
+import { esc, renderMessageArticle } from '../../lib/ui.js'
 
 const config = await getConfig()
 const MAX_LENGTH = config.messages.form.maxLength

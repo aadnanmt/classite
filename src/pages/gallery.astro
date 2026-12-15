@@ -1,10 +1,9 @@
 ---
-import { getByDateDesc, formatDate } from '../lib/content.js'
-import GalleryCard from '../components/ui/GalleryCard.astro'
-import MainLayout from '../layouts/MainLayout.astro'
 import PageHeader from '../components/core/PageHeader.astro'
 import BackToPrev from '../components/ui/BackToPrev.astro'
-import { getConfig } from '../lib/content.js'
+import GalleryCard from '../components/ui/GalleryCard.astro'
+import MainLayout from '../layouts/MainLayout.astro'
+import { formatDate, getByDateDesc, getConfig } from '../lib/content.js'
 
 export const prerender = true
 
@@ -21,21 +20,19 @@ const entries = await getByDateDesc('gallery')
   <PageHeader title={header.title} highlight={header.highlight} description={header.description} />
 
   <section class="mx-auto max-w-5xl pb-16">
-    {
-      entries.length > 0 ? (
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {entries.map((entry) => (
-            <GalleryCard
-              title={entry.data.title}
-              caption={entry.data.caption}
-              image={entry.data.image}
-              date={entry.data.date ? formatDate(entry.data.date) : undefined}
-            />
-          ))}
-        </div>
-      ) : (
-        <p class="py-12 text-center text-sm text-gray-500">{emptyState}</p>
-      )
-    }
+    {entries.length > 0 ? (
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {entries.map((entry) => (
+          <GalleryCard
+            title={entry.data.title}
+            caption={entry.data.caption}
+            image={entry.data.image}
+            date={entry.data.date ? formatDate(entry.data.date) : undefined}
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="py-12 text-center text-sm text-gray-500">{emptyState}</p>
+    )}
   </section>
 </MainLayout>

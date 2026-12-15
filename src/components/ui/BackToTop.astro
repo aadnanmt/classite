@@ -5,23 +5,23 @@ import ArrowLeft from './ArrowLeft.astro'
 const { site } = await getConfig()
 ---
 
-<button id="back-to-top" class="nav-chip hidden" aria-label={site.backToTop}>
+<button id="back-to-top" type="button" class="hidden nav-chip" aria-label={site.backToTop}>
   <ArrowLeft rotate />
   {site.backToTop}
 </button>
 
 <script>
-  // reveal only after scroll screen; toggle both classes so display
-  // can't depend on stylesheet order
-  const btn = document.getElementById('back-to-top')
-  const onScroll = () => {
-    const visible = window.scrollY >= 400
-    btn?.classList.toggle('hidden', !visible)
-    btn?.classList.toggle('inline-flex', visible)
-  }
-  window.addEventListener('scroll', onScroll, { passive: true })
-  onScroll()
-  document.getElementById('back-to-top')?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  })
+// reveal only after scroll screen; toggle both classes so display
+// can't depend on stylesheet order
+const btn = document.getElementById('back-to-top')
+const onScroll = () => {
+  const visible = window.scrollY >= 400
+  btn?.classList.toggle('hidden', !visible)
+  btn?.classList.toggle('inline-flex', visible)
+}
+window.addEventListener('scroll', onScroll, { passive: true })
+onScroll()
+document.getElementById('back-to-top')?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+})
 </script>

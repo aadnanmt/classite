@@ -120,7 +120,12 @@ export const getSingleton = async (collection) => {
     // fallback for DX:
     // avoid hard failure during dev if content not configure
     const config = await getConfig()
-    const fb = config.about?.fallback ?? { title: '', description: '', heroImage: '', heroAlt: '' }
+    const fb = config.about?.fallback ?? {
+      title: '',
+      description: '',
+      heroImage: '',
+      heroAlt: '',
+    }
     return {
       data: {
         title: fb.title,
@@ -158,6 +163,6 @@ export const getByDateDesc = async (collection) => {
 export const formatDate = (dateStr, style = 'long') => {
   if (!dateStr) return ''
   const date = new Date(dateStr)
-  if (isNaN(date.getTime())) return ''
+  if (Number.isNaN(date.getTime())) return ''
   return date.toLocaleDateString('id-ID', { dateStyle: style })
 }

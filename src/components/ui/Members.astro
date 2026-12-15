@@ -1,7 +1,7 @@
 ---
-import MemberCard from './MemberCard.astro'
-import BrutalBtn from './BrutalBtn.astro'
 import { getConfig } from '../../lib/content.js'
+import BrutalBtn from './BrutalBtn.astro'
+import MemberCard from './MemberCard.astro'
 
 interface Props {
   entries: Array<{
@@ -27,8 +27,13 @@ const poses = [
   'rotate-1 translate-x-2 z-2',
   '-rotate-1 translate-y-2 md:translate-y-7',
 ]
+const slugFromId = (id: string) =>
+  id
+    .split('/')
+    .pop()
+    ?.replace(/\.ya?ml$/, '') || id
 const poseFor = (id: string) =>
-  poses[[...id].reduce((h, c) => (h * 29 + c.charCodeAt(0)) % 997, 7) % poses.length]
+  poses[[...slugFromId(id)].reduce((h, c) => (h * 29 + c.charCodeAt(0)) % 997, 7) % poses.length]
 ---
 
 <section class="py-16">
@@ -40,31 +45,29 @@ const poseFor = (id: string) =>
       <p class="mx-auto mt-4 max-w-xl text-lg text-gray-700">{members.section.subtitle}</p>
     </header>
 
-    {
-      shown.length > 0 ? (
-        <>
-          <div class="grid grid-cols-1 gap-8 py-12 md:grid-cols-2">
-            {shown.map((entry) => (
-              <MemberCard
-                class={poseFor(entry.id)}
-                quote={entry.data.quote}
-                name={entry.data.name}
-                role={entry.data.role}
-                image={entry.data.image}
-              />
-            ))}
+    {shown.length > 0 ? (
+      <>
+        <div class="grid grid-cols-1 gap-8 py-12 md:grid-cols-2">
+          {shown.map((entry) => (
+            <MemberCard
+              class={poseFor(entry.id)}
+              quote={entry.data.quote}
+              name={entry.data.name}
+              role={entry.data.role}
+              image={entry.data.image}
+            />
+          ))}
+        </div>
+        {seeMoreLabel && seeMoreHref && (
+          <div class="text-center">
+            <BrutalBtn href={seeMoreHref} variant="ghost">
+              {seeMoreLabel}
+            </BrutalBtn>
           </div>
-          {seeMoreLabel && seeMoreHref && (
-            <div class="text-center">
-              <BrutalBtn href={seeMoreHref} variant="ghost">
-                {seeMoreLabel}
-              </BrutalBtn>
-            </div>
-          )}
-        </>
-      ) : (
-        <p class="py-12 text-center text-gray-500">{members.emptyState}</p>
-      )
-    }
+        )}
+      </>
+    ) : (
+      <p class="py-12 text-center text-gray-500">{members.emptyState}</p>
+    )}
   </div>
 </section>

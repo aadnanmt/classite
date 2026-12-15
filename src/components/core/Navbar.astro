@@ -1,6 +1,7 @@
 ---
-import Container from '../ui/Container.astro'
+// biome-ignore-all lint/a11y/noRedundantRoles: Tailwind list-none drops list semantics in Safari; role="list" restores it
 import type { Link } from '../../types'
+import Container from '../ui/Container.astro'
 
 interface Props {
   navLinks: Link[]
@@ -15,22 +16,20 @@ const { navLinks, siteName } = Astro.props as Props
     <a href="/" class="text-xl font-black tracking-tight">{siteName}</a>
 
     <nav
-      class="bg-cream absolute inset-x-0 top-16 flex hidden flex-col items-center justify-center border-b-3 border-black px-4 py-4 group-[.menu-open]:z-50 group-[.menu-open]:flex sm:inset-auto sm:top-1/2 sm:left-1/2 sm:flex sm:-translate-x-1/2 sm:-translate-y-1/2 sm:border-0 sm:bg-transparent sm:py-0"
+      class="absolute inset-x-0 top-16 flex hidden flex-col items-center justify-center border-b-3 border-black bg-cream px-4 py-4 group-[.menu-open]:z-50 group-[.menu-open]:flex sm:inset-auto sm:top-1/2 sm:left-1/2 sm:flex sm:-translate-x-1/2 sm:-translate-y-1/2 sm:border-0 sm:bg-transparent sm:py-0"
       aria-label="Main"
     >
       <ul
         role="list"
         class="m-0 flex list-none flex-col items-center gap-4 p-0 sm:flex-row sm:gap-0"
       >
-        {
-          navLinks.map((link) => (
-            <li>
-              <a href={link.href} class="text-md block px-4 py-3 font-medium sm:py-0">
-                <span class="underline-grow">{link.label}</span>
-              </a>
-            </li>
-          ))
-        }
+        {navLinks.map((link) => (
+          <li>
+            <a href={link.href} class="text-md block px-4 py-3 font-medium sm:py-0">
+              <span class="underline-grow">{link.label}</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
 
@@ -45,18 +44,34 @@ const { navLinks, siteName } = Astro.props as Props
         <span
           class="absolute inset-s-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transition-all group-aria-expanded:scale-0 group-aria-expanded:opacity-0"
         >
-          <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-            ><path d="M3.75 9h16.5m-16.5 6.75h16.5" stroke-linecap="round" stroke-linejoin="round"
-            ></path></svg
+          <svg
+            class="size-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
           >
+            <path
+              d="M3.75 9h16.5m-16.5 6.75h16.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
         </span>
         <span
           class="absolute inset-s-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-all group-aria-expanded:scale-100 group-aria-expanded:opacity-100"
         >
-          <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-            ><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"
-            ></path></svg
+          <svg
+            class="size-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
           >
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
         </span>
       </button>
     </mobile-button>
@@ -64,21 +79,22 @@ const { navLinks, siteName } = Astro.props as Props
 </header>
 
 <script>
-  // adapted from astro-theme-cactus (https://github.com/chrismwilliams/astro-theme-cactus)
-  class MobileNavBtn extends HTMLElement {
-    #menuOpen = false
+// adapted from astro-theme-cactus (https://github.com/chrismwilliams/astro-theme-cactus)
+class MobileNavBtn extends HTMLElement {
+  #menuOpen = false
 
-    connectedCallback() {
-      const headerEl = document.getElementById('main-header')!
-      const btn = this.querySelector<HTMLButtonElement>('button')!
+  connectedCallback() {
+    const headerEl = document.getElementById('main-header')
+    const btn = this.querySelector<HTMLButtonElement>('button')
+    if (!headerEl || !btn) return
 
-      btn?.addEventListener('click', () => {
-        this.#menuOpen = !this.#menuOpen
-        headerEl.classList.toggle('menu-open', this.#menuOpen)
-        btn.setAttribute('aria-expanded', this.#menuOpen.toString())
-      })
-    }
+    btn.addEventListener('click', () => {
+      this.#menuOpen = !this.#menuOpen
+      headerEl.classList.toggle('menu-open', this.#menuOpen)
+      btn.setAttribute('aria-expanded', this.#menuOpen.toString())
+    })
   }
+}
 
-  customElements.define('mobile-button', MobileNavBtn)
+customElements.define('mobile-button', MobileNavBtn)
 </script>

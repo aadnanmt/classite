@@ -1,12 +1,12 @@
 ---
 import { getCollection } from 'astro:content'
-import { getConfig, getByDateDesc, formatDate } from '../lib/content.js'
-import MainLayout from '../layouts/MainLayout.astro'
 import Hero from '../components/core/Hero.astro'
 import BrutalBtn from '../components/ui/BrutalBtn.astro'
+import CallToAction from '../components/ui/CallToAction.astro'
 import GalleryCard from '../components/ui/GalleryCard.astro'
 import Members from '../components/ui/Members.astro'
-import CallToAction from '../components/ui/CallToAction.astro'
+import MainLayout from '../layouts/MainLayout.astro'
+import { formatDate, getByDateDesc, getConfig } from '../lib/content.js'
 
 export const prerender = true
 
@@ -30,37 +30,35 @@ const galleryPreview = galleryEntries.slice(0, config.index.gallery.limit)
     secondaryCta={config.hero.secondaryCta}
   />
 
-  {
-    galleryPreview.length > 0 && (
-      <section class="py-16">
-        <div class="container mx-auto max-w-5xl px-4">
-          <header class="mb-12 text-center">
-            <h2 class="text-4xl leading-none font-black tracking-tight md:text-5xl">
-              {config.index.gallery.section.title}
-            </h2>
-            <p class="mx-auto mt-4 max-w-xl text-lg text-gray-700">
-              {config.index.gallery.section.subtitle}
-            </p>
-          </header>
-          <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {galleryPreview.map((entry) => (
-              <GalleryCard
-                title={entry.data.title}
-                caption={entry.data.caption}
-                image={entry.data.image}
-                date={entry.data.date ? formatDate(entry.data.date) : undefined}
-              />
-            ))}
-          </div>
-          <div class="mt-8 text-center">
-            <BrutalBtn href={config.index.gallery.seeMoreHref} variant="ghost">
-              {config.index.gallery.seeMoreLabel}
-            </BrutalBtn>
-          </div>
+  {galleryPreview.length > 0 && (
+    <section class="py-16">
+      <div class="container mx-auto max-w-5xl px-4">
+        <header class="mb-12 text-center">
+          <h2 class="text-4xl leading-none font-black tracking-tight md:text-5xl">
+            {config.index.gallery.section.title}
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl text-lg text-gray-700">
+            {config.index.gallery.section.subtitle}
+          </p>
+        </header>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {galleryPreview.map((entry) => (
+            <GalleryCard
+              title={entry.data.title}
+              caption={entry.data.caption}
+              image={entry.data.image}
+              date={entry.data.date ? formatDate(entry.data.date) : undefined}
+            />
+          ))}
         </div>
-      </section>
-    )
-  }
+        <div class="mt-8 text-center">
+          <BrutalBtn href={config.index.gallery.seeMoreHref} variant="ghost">
+            {config.index.gallery.seeMoreLabel}
+          </BrutalBtn>
+        </div>
+      </div>
+    </section>
+  )}
 
   <Members
     entries={members}
