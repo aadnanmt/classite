@@ -31,7 +31,8 @@ export default defineConfig({
   site: 'https://fo.bynan.dev',
   output: useCF ? 'server' : 'static',
   adapter,
-  integrations: [sitemap()],
+  // /editor is noindex (internal ops page) and keep it out of the sitemap too
+  integrations: [sitemap({ filter: (page) => !page.includes('/editor') })],
   image: {
     service: {
       entrypoint: 'astro/assets/services/sharp',
